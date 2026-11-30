@@ -1,0 +1,20 @@
+---
+import { labels } from "../data/page.json";
+const date = new Date();
+const year = date.getUTCFullYear;
+---
+
+<section class="section footer">
+  <div class="footer-body">
+    <div class="footer">
+      <h2></h2>
+      <p></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>
+      "{labels.hero.title} + " @ " + {year} "
+    </span>
+    <span></span>
+  </div>
+</section>

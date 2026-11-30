@@ -1,0 +1,19 @@
+---
+const { title, descr, aItem, bItem, image, imageAlt } = Astro.props;
+---
+
+<div class="banner">
+  <div class="banner-image">
+    <img src={image} alt={imageAlt} />
+  </div>
+  <div class="banner-title">
+    <!-- logo -->
+    <h2>{title}</h2>
+  </div>
+  <div class="banner-body">
+    <!-- logo -->
+    <p>{descr}</p>
+    <p>{aItem}</p>
+    <p>{bItem}</p>
+  </div>
+</div>

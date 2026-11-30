@@ -1,0 +1,20 @@
+/* page - imports */
+import Server from "../data/server.json";
+/* page - server */
+export const server = Server["server"];
+export const errorPages = Server["errorPages"];
+export const redirects = Server["redirects"];
+export const security = Server["security"];
+export const cache = Server["cache"];
+export const api = Server["api"];
+export const validation = Server["validation"];
+export const forms = Server["forms"];
+export const host = Server["host"];
+export const database = Server["database"];
+export const auth = Server["auth"];
+export const seo = Server["seo"];
+export const analytics = Server["analytics"];
+export const logging = Server["logging"];
+export const monitoring = Server["monitoring"];
+export const legal = Server["legal"];
+export const deployment = Server["deployment"];

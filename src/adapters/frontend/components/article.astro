@@ -1,0 +1,124 @@
+---
+import CommentForm from "./commentForm.svelte";
+import type { ArticleComment } from "../utils/interfaces";
+
+interface Props {
+  id: number;
+  title: string;
+  descr: string;
+  content: string;
+  image: string;
+  author: string;
+  authorImage: string;
+  postDate: Date;
+  lastUpdate: Date;
+  timesUpdate: number;
+  status: string[];
+  categories: string[];
+  tags: string[];
+  isArchived: boolean;
+  isDeleted: boolean;
+  isWaitingApporval: boolean;
+  isViewed: boolean;
+  isDuplicated: boolean;
+  comments?: ArticleComment[];
+}
+
+const {
+  id,
+  title,
+  descr,
+  content,
+  image,
+  author,
+  authorImage,
+  postDate,
+  lastUpdate,
+  timesUpdate,
+  status,
+  categories = [],
+  tags = [],
+  isArchived,
+  isDeleted,
+  isWaitingApporval,
+  isViewed,
+  isDuplicated,
+  comments = [],
+} = Astro.props;
+
+const visible = comments.filter((c) => c.isApproved);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+---
+
+{!isDeleted && (
+  <article class="article" id={`article-${id}`} data-status={status.join(" ")}>
+    <div class="article-head">
+      <div class="article-head-metadata">
+        <small>
+          Categories:
+          {categories.map((c) => (
+            <a href={`/blog/category/${c.toLowerCase()}`}>{c}</a>
+          ))}
+        </small>
+        <small>Created at: {fmt(postDate)}</small>
+        <small>
+          Last updated: {fmt(lastUpdate)} ({timesUpdate}x)
+        </small>
+        <br />
+        <small>
+          {tags.map((t) => (
+            <span>#{t}</span>
+          ))}
+        </small>
+      </div>
+
+      <div class="article-head-banner">
+        <img src={image} alt={title} />
+      </div>
+
+      <div class="article-head-author">
+        <img src={authorImage} alt={author} />
+        <small>Author: {author}</small>
+      </div>
+
+      <h2>{title}</h2>
+      <p>{descr}</p>
+    </div>
+
+    <div class="article-body">
+      <Fragment set:html={content} />
+    </div>
+
+    <div class="article-footer">
+      {isWaitingApporval && <small>Waiting for approval</small>}
+    </div>
+    <section class="article-comments" id={`comments-${id}`}>
+      <h3>Comments ({visible.length})</h3>
+
+      {visible.length === 0 && <p>No comments yet.</p>}
+
+      <ul class="article-comments-list">
+        {visible.map((c) => (
+          <li class="article-comment">
+            <div class="article-comment-head">
+              {c.authorImage && <img src={c.authorImage} alt={c.author} />}
+              <a href={c.authorPage}>
+                <small>{c.author}</small>
+              </a>
+              <small>{fmt(c.date)}</small>
+            </div>
+            <p>{c.content}</p>
+          </li>
+        ))}
+      </ul>
+
+      <CommentForm client:visible articleId={id} />
+    </section>
+  </article>
+)}

@@ -1,0 +1,296 @@
+Home
+______________________________________________
+
+// Navigation bar
+ABCD ~ name of brand
+Links ~ Home, BMI Calculator, Sucess Stories, Gallery, --- CTA > Contact us
+
+// Components
+* Hero
+* Headline : "Build Strength That Lasts. Transform Your Body in 90 Days.
+* Subheadline: personalized nutrition, and 1-on-1 accountability designed for busy schedulesx"
+
+// Hero ~ CTA
+* CTA: Start Your 7-Day Free Trial
+* Secondary CTA: Explore Programs
+
+// Statistics 
+* 500+ Active Members | 4.9★ Average Rating | 100% Custom Plans | 24/7 Gym & App Access 
+
+Section Title: Training Built Around Your Goals
+* Programs Section
+
+// Program Cards
+Card 1: Strength
+Pack on lean muscle and break through strength plateaus with progressive overload programming and weekly form checks.CTA: View Program
+
+Card 2: Weight Loss
+Burn fat sustainably without starving yourself. High-efficiency metabolic workouts paired with flexible macro targets.CTA: View Program
+
+Card 3: 1-on-1 Private Coaching
+Fully customized training, daily check-ins, and direct messaging with a dedicated head coach to guarantee results.CTA: Apply for Coaching
+Transformations & Testimonials
+
+Section Title: Real People. Real Results.
+
+    "I lost 22 lbs in 14 weeks without giving up my favorite foods. Having a clear plan every time I walked into the gym changed everything."
+    — Sarah M., 32
+
+    "Added 60 lbs to my deadlift and finally fixed my lower back pain. Best investment I’ve made in my health."
+    — David R., 28
+
+// Our Team
+sub-Title: Meet Your Coaches
+
+Coach 1: Alex Rivera — Head Strength Coach
+CSCS Certified • 8+ Years Experience
+Specializes in powerlifting, body recomposition, and injury-free strength progression.
+
+Coach 2: Maya Lin — Nutrition & Conditioning Specialist
+NASM-CPT, Precision Nutrition L1
+Specializes in sustainable fat loss, athletic conditioning, and habit building.
+Pricing Section
+
+Section Title: Simple, Transparent Membership
+
+// Service cards
+Starter — $49/month
+
+    Full gym & facility access
+    Monthly workout template
+    Community group access
+    CTA: Get Started
+
+Pro (Most Popular) — $99/month
+
+    Everything in Starter
+    Custom macro & nutrition targets
+    Bi-weekly progress check-ins
+    CTA: Start Free Trial
+
+Elite 1-on-1 — $249/month
+
+    Everything in Pro
+    100% bespoke weekly programming
+    Direct 24/7 coach messaging & video form reviews
+    CTA: Apply Now
+
+// FAQ Section
+Frequently Asked Questions
+
+Do I need prior gym experience to join?
+No. Every program scales to your exact fitness level, and our coaches walk you through every movement.
+
+Can I cancel my membership anytime?
+Yes. There are no lock-in contracts or hidden cancellation fees—cancel in two clicks from your account.
+
+What if I have an old injury?
+We assess your mobility on day one and customize exercises to strengthen weak points safely around past injuries.
+Final CTA Banner
+
+Headline: Ready to Stop Guessing and Start Progressing?Subheadline: Claim your free 7-day pass today and experience the difference of structured coaching.CTA Button: Claim Free Pass
+Footer
+
+// Timings 
+Brand Name — Train Smarter. Live Stronger.Hours: Mon–Fri: 5:00 AM – 10:00 PM | Sat–Sun: 7:00 AM – 8:00 PM
+
+// Form
+Name
+Email (optional)
+Whatsapp / Phone
+Apply for Service: tier 1 / 2 / 3 ?
+Message : [                        ] 
+
+//Footer
+ABCD : description of fitness business 9 lines
+..............................................
+Explore ~ Home, Sucess Stories, Gallery, BMI Calculator Contact us, Location, 
+Fitness & Resources ~ links?
+Why Choose Us? ~ links?
+Links: Privacy Policy | Terms of Service | Contact Us
+© 2026 Brand Name Fitness. All rights reserved.
+..............................................
+
+##############################################################################
+
+Contact
+______________________________________________
+
+// Navigation bar
+ABCD ~ name of brand
+Links ~ Home, BMI Calculator, Sucess Stories, Gallery, --- CTA > Contact us
+
+// Form
+Name
+Email (optional)
+Whatsapp / Phone
+Apply for Service: tier 1 / 2 / 3 ?
+Message : [                        ]   
+
+// Google map ~ Location
+<#MAP#>
+
+Form on left side  ( AI IGNORE THIS )
+Google map on right side ( AI IGNORE THIS )
+
+//Footer
+ABCD : description of fitness business 9 lines
+..............................................
+Explore ~ Home, Sucess Stories, Gallery, BMI Calculator Contact us, Location, 
+Fitness & Resources ~ links?
+Why Choose Us? ~ links?
+Links: Privacy Policy | Terms of Service | Contact Us
+© 2026 Brand Name Fitness. All rights reserved.
+..............................................
+
+##############################################################################
+
+BMI CALCULATOR
+______________________________________________
+
+// Navigation bar
+ABCD ~ name of brand
+Links ~ Home, BMI Calculator, Sucess Stories, Gallery, --- CTA > Contact us
+
+// BMI CALCULATOR ~ kg etc etc  ( IGNORE THIS AI )
+Value 1(Height) > ~ > Value 2  (result)
+Value 1(Age)  > ~ > Value 2 ( result )
+show result ~> 44kg etc
+Value 1 (kcal) per day kcal loss > ~ > 10 days to get 45kg
+
+// Google map ~ Location
+<#MAP#>
+
+Form on left side  ( AI IGNORE THIS )
+Google map on right side ( AI IGNORE THIS )
+
+//Footer
+ABCD : description of fitness business 9 lines
+..............................................
+Explore ~ Home, Sucess Stories, Gallery, BMI Calculator Contact us, Location, 
+Fitness & Resources ~ links?
+Why Choose Us? ~ links?
+Links: Privacy Policy | Terms of Service | Contact Us
+© 2026 Brand Name Fitness. All rights reserved.
+..............................................
+
+
+##############################################################################
+
+Sucess Stories
+______________________________________________
+// Banner ~ Heading X+ Transformations. Built on Consistency.
+// Banner ~ Sub-heading Every result you see comes from a clear plan, consistent training and proper coaching. Drag the slider on each photo to compare the before and after for yourself. 
+
+Stat-bar
+A : 100 member
+B : 10 Year coaching
+C : 200 days program
+D : 2 Trainers
+
+// Hear what people have to say
+-- Carousel --
+Name ~ Asad Kumaar
+Message ~ ?
+Stars : 1-5
+BEFORE / AFTER Transistion ( if avaible )
+..................
+Name ~ baseet
+Message ~ ?
+Stars : 1-5
+BEFORE / AFTER Transistion 
+..................
+Name ~ Anila
+Message ~ ?
+Stars : 1-5
+BEFORE / AFTER Transistion 
+..................
+Name ~ Kashif
+Message ~ ?
+Stars : 1-5
+BEFORE / AFTER Transistion 
+..................
+
+// Trained by our instructors ~ ( TEAM Showcase ~ ignore this  AI ) 
+Name:  ? 
+LARGE IMAGE
+.............
+Name:  ? 
+LARGE IMAGE
+.............
+Name:  ? 
+LARGE IMAGE
+.............
+
+//Footer
+ABCD : description of fitness business 9 lines
+..............................................
+Explore ~ Home, Sucess Stories, Gallery, BMI Calculator Contact us, Location, 
+Fitness & Resources ~ links?
+Why Choose Us? ~ links?
+Links: Privacy Policy | Terms of Service | Contact Us
+© 2026 Brand Name Fitness. All rights reserved.
+..............................................
+
+##############################################################################
+
+Sucess Stories
+______________________________________________
+
+// Hear what people have to say
+-- Carousel --
+Name ~ Asad Kumaar
+Message ~ ?
+Stars : 1-5
+..................
+Name ~ baseet
+Message ~ ?
+Stars : 1-5
+..................
+Name ~ Anila
+Message ~ ?
+Stars : 1-5
+..................
+Name ~ Kashif
+Message ~ ?
+Stars : 1-5
+..................
+
+// Trained by our instructors ~ ( TEAM Showcase ~ ignore this  AI ) 
+Name:  ? 
+LARGE IMAGE
+.............
+Name:  ? 
+LARGE IMAGE
+.............
+Name:  ? 
+LARGE IMAGE
+.............
+
+//Footer
+ABCD : description of fitness business 9 lines
+..............................................
+Explore ~ Home, Sucess Stories, Gallery, BMI Calculator Contact us, Location, 
+Fitness & Resources ~ links?
+Why Choose Us? ~ links?
+Links: Privacy Policy | Terms of Service | Contact Us
+© 2026 Brand Name Fitness. All rights reserved.
+..............................................
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
