@@ -1,67 +1,54 @@
-/* src/styles/global.css */
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
-  --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'DM Serif Display', Georgia, serif;
 
-  --color-brand-50: #eff6ff;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-900: #1e3a8a;
+  --color-page: #0a0a0a;
+  --color-section-alt: #111111;
+  --color-section-mid: #0f0f0f;
+  --color-form: #0d0d0d;
+  --color-footer: #080808;
 
-  --color-surface: #ffffff;
-  --color-surface-alt: #f8fafc;
-  --color-text: #0f172a;
-  --color-muted: #64748b;
-  --color-border: #e2e8f0;
+  --color-bronze: #b8906a;
+  --color-bronze-dim: #8a6440;
 
-  --radius-card: 0.75rem;
-  --breakpoint-3xl: 120rem;
-}
+  --color-ink: #f4f2ee;
+  --color-ink-sub: #c4c0b8;
+  --color-ink-muted: #555550;
+  --color-footer-ink: #3a3a38;
+  --color-footer-faint: #242424;
+  --color-placeholder: #3a3a3a;
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-  }
+  --color-rule: #1c1c1c;
+  --color-rule-bright: #252525;
+  --color-input-border: #333333;
 
-  body {
-    @apply bg-surface font-sans text-text antialiased;
-  }
+  --color-lavender: #c4b8d8;
+  --color-lavender-soft: #d8ceed;
+  --color-lavender-bright: #ede8f5;
+  --color-lavender-dim: #9b8fc0;
+  --color-hero-rule: #1a1530;
 
-  h1, h2, h3, h4 {
-    @apply font-bold leading-tight text-balance;
-  }
+  --text-micro: 0.6875rem;
+  --text-caption: 0.75rem;
+  --text-small: 0.8125rem;
+  --text-button: 0.875rem;
+  --text-body: 0.9375rem;
 
-  a {
-    @apply transition-colors;
-  }
+  --text-hero: clamp(2.75rem, 1.5rem + 4.5vw, 5rem);
+  --text-hero--line-height: 1.06;
+  --text-hero--letter-spacing: -0.025em;
 
-  img, svg, video {
-    @apply block max-w-full;
-  }
+  --text-heading: clamp(1.75rem, 1rem + 2.5vw, 2.75rem);
+  --text-heading--line-height: 1.18;
 
-  :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-500;
-  }
+  --text-stat: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  --text-stat--line-height: 1;
 
-  ::selection {
-    @apply bg-brand-500 text-white;
-  }
+  --text-prose: clamp(0.9375rem, 0.875rem + 0.3vw, 1.0625rem);
+  --text-prose--line-height: 1.8;
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-}
-
-@layer components {
-  .container-page {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
-  }
+  --text-prose-lg: clamp(1rem, 0.9rem + 0.4vw, 1.1875rem);
+  --text-prose-lg--line-height: 1.8;
 }

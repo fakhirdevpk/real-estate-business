@@ -1,0 +1,137 @@
+---
+import Container from "./Container.astro";
+import SectionHeading from "./SectionHeading.astro";
+import Prose from "./Prose.astro";
+
+interface Offset {
+  readonly x: number;
+  readonly y: number;
+  readonly r: number;
+}
+
+interface Cell extends Offset {
+  readonly delay: number;
+}
+
+const ROW_COUNT = 6;
+const COLUMN_COUNT = 3;
+const COLUMN_DELAY_S = 0.15;
+
+const SCATTER: readonly Offset[] = [
+  { x: -200, y: -60, r: -25 },
+  { x: 120, y: 70, r: 30 },
+  { x: -60, y: -90, r: 15 },
+  { x: 180, y: -40, r: -35 },
+  { x: -140, y: 60, r: 20 },
+  { x: 40, y: 95, r: -15 },
+  { x: -220, y: 20, r: 35 },
+  { x: 90, y: -85, r: -20 },
+  { x: 210, y: 55, r: 25 },
+  { x: -90, y: 90, r: -30 },
+  { x: 150, y: -70, r: 10 },
+  { x: -30, y: -50, r: 40 },
+  { x: 230, y: -20, r: -10 },
+  { x: -170, y: -85, r: 28 },
+  { x: 60, y: 60, r: -38 },
+  { x: -110, y: -30, r: 18 },
+  { x: 10, y: 100, r: -22 },
+  { x: 190, y: 85, r: 32 },
+];
+
+const CELLS: readonly Cell[] = SCATTER.slice(0, ROW_COUNT * COLUMN_COUNT).map(
+  (offset, index) => ({
+    ...offset,
+    delay: (index % COLUMN_COUNT) * COLUMN_DELAY_S,
+  }),
+);
+---
+
+<section class="border-t border-rule bg-page py-64 sm:py-48">
+  <Container>
+    <div class="grid grid-cols-1 items-start gap-8 md:grid-cols-[1fr_2fr] md:gap-16">
+      <div>
+        <SectionHeading>The problem no one talks about</SectionHeading>
+      </div>
+      <div>
+        <Prose size="lg">
+          You spent money on Zameen ads, OLX listings, Facebook campaigns. The
+          leads came in. Someone replied once. Then they disappeared into a
+          WhatsApp chat nobody opens anymore.
+        </Prose>
+        <Prose size="lg" class="mt-5">
+          That is not a lead problem. That is a data problem. And it is fixable.
+        </Prose>
+      </div>
+    </div>
+
+    <div
+      class="mt-24 flex h-72 items-center justify-center overflow-hidden"
+      aria-hidden="true"
+    >
+      <div class="relative grid w-fit grid-cols-[3rem_6rem_10rem] gap-x-4 gap-y-5">
+        <div class="scan absolute -inset-y-6 left-0 w-px bg-lavender shadow-[0_0_16px_2px] shadow-lavender/60"></div>
+        {CELLS.map((cell) => (
+          <div
+            class="cell h-2.5 rounded-sm bg-lavender"
+            style={`--x:${cell.x}px;--y:${cell.y}px;--r:${cell.r}deg;animation-delay:${cell.delay}s`}
+          />
+        ))}
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .cell {
+    animation: organize 8s ease-in-out infinite;
+  }
+
+  .scan {
+    animation: sweep 8s linear infinite;
+  }
+
+  @keyframes organize {
+    0%,
+    20%,
+    100% {
+      transform: translate(var(--x), var(--y)) rotate(var(--r));
+      opacity: 0.3;
+      filter: grayscale(1);
+    }
+    45%,
+    85% {
+      transform: none;
+      opacity: 1;
+      filter: grayscale(0);
+    }
+  }
+
+  @keyframes sweep {
+    0%,
+    20% {
+      left: 0;
+      opacity: 0;
+    }
+    22% {
+      opacity: 1;
+    }
+    45% {
+      left: 100%;
+      opacity: 1;
+    }
+    48%,
+    100% {
+      left: 100%;
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cell {
+      animation: none;
+    }
+    .scan {
+      display: none;
+    }
+  }
+</style>

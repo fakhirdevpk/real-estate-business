@@ -1,16 +1,62 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import Problem from "../components/Problem.astro";
+import Convince from "../components/Convince.astro";
+import Stats from "../components/Stats.astro";
+import Services from "../components/Services.astro";
+import Pipeline from "../components/Pipeline.astro";
+import Pricing from "../components/Pricing.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import Reveal from "../components/Reveal.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<!-- 
+
+<Reveal> 
+    
+</Reveal> 
+
+-->
+
+<Layout>
+  <Nav />
+
+  <Reveal>
+    <Hero />
+  </Reveal>
+
+  <Reveal>
+    <Problem />
+  </Reveal>
+
+  <Reveal>
+    <Convince />
+  </Reveal>
+
+  <Reveal>
+    <Stats />
+  </Reveal>
+
+  <Reveal>
+    <Services />
+  </Reveal>
+
+  <Reveal>
+    <Pipeline />
+  </Reveal>
+
+  <Reveal>
+    <Pricing />
+  </Reveal>
+
+  <Reveal>
+    <Contact />
+  </Reveal>
+
+  <Reveal>
+    <Footer />
+  </Reveal>
+</Layout>

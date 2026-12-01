@@ -1,0 +1,29 @@
+---
+type Size = 'base' | 'lg';
+type Measure = '54ch' | '58ch' | '60ch' | '62ch' | 'none';
+
+interface Props {
+  readonly size?: Size;
+  readonly measure?: Measure;
+  readonly class?: string;
+}
+
+const { size = 'base', measure = '62ch', class: className } = Astro.props;
+
+const SIZES: Record<Size, string> = {
+  base: 'text-prose',
+  lg: 'text-prose-lg',
+};
+
+const MEASURES: Record<Measure, string> = {
+  '54ch': 'max-w-[54ch]',
+  '58ch': 'max-w-[58ch]',
+  '60ch': 'max-w-[60ch]',
+  '62ch': 'max-w-[62ch]',
+  none: 'max-w-none',
+};
+---
+
+<p class:list={['text-pretty text-ink-sub', SIZES[size], MEASURES[measure], className]}>
+  <slot />
+</p>

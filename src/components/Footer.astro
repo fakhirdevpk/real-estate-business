@@ -1,0 +1,367 @@
+---
+interface FooterLink {
+  readonly label: string;
+  readonly href: string;
+}
+
+interface FooterColumn {
+  readonly heading: string;
+  readonly links: readonly FooterLink[];
+}
+
+const SITE_NAME = "HyperIndex";
+const YEAR = new Date().getFullYear();
+const CV_URL = "/cv.pdf";
+const LOCATION = "Karachi, PK";
+const TIME_ZONE = "Asia/Karachi";
+const TIME_ZONE_LABEL = "PKT";
+
+const COLUMNS: readonly FooterColumn[] = [
+  {
+    heading: "Explore",
+    links: [
+      { label: "Home", href: "/" },
+      { label: "Content", href: "/content" },
+      { label: "Documentation", href: "/documentation" },
+      { label: "Entertainment", href: "/entertainment" },
+      { label: "Utilities", href: "/utilities" },
+    ],
+  },
+  {
+    heading: "Collections",
+    links: [
+      { label: "Development", href: "/development" },
+      { label: "Design UI/UX", href: "/design" },
+      { label: "Stock Resources", href: "/stock" },
+      { label: "Fonts", href: "/fonts" },
+      { label: "Color & Gradients", href: "/colors" },
+    ],
+  },
+  {
+    heading: "Account",
+    links: [
+      { label: "About Me", href: "/about" },
+      { label: "Sign In", href: "/sign-in" },
+      { label: "Download CV", href: CV_URL },
+    ],
+  },
+  {
+    heading: "Follow Us",
+    links: [
+      { label: "WhatsApp", href: "https://wa.me/920000000000" },
+      { label: "Instagram", href: "https://instagram.com/" },
+      { label: "Twitter", href: "https://twitter.com/" },
+      { label: "Substack", href: "https://substack.com/" },
+    ],
+  },
+];
+
+const LINK_CLASS =
+  "mb-2.5 block text-sm text-neutral-200 transition-colors duration-200 hover:text-neutral-400";
+const HEADING_CLASS =
+  "mb-5 text-xs font-semibold tracking-[0.12em] text-neutral-500";
+const DOT_CLASS = "rounded-full bg-[#d9c9a8] ring-4 ring-white/10";
+const CARD_DOT_CLASS =
+  "status-pulse rounded-full bg-[#d9c9a8] ring-4 ring-white/10";
+const CARD_CLASS =
+  "telemetry-card relative flex h-28 w-full flex-col justify-end overflow-hidden rounded-sm border border-white/10 p-4 bg-[radial-gradient(circle,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[length:10px_10px] sm:w-64";
+---
+
+<footer id="bg-footer" class="relative overflow-hidden">
+  <!-- Subtle editorial wave top edge (low left -> higher right) -->
+  <svg
+    class="pointer-events-none absolute top-0 left-0 z-20 h-14 w-full text-white/[0.08]"
+    viewBox="0 0 1440 80"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M0,68 C340,66 560,26 880,22 C1120,19 1290,8 1440,4"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.25"
+    />
+  </svg>
+
+  <!-- Large continuous offset LEAD watermark anchored center-down -->
+  <div
+    class="pointer-events-none absolute inset-x-0 top-[44%] z-0 flex -translate-y-1/2 select-none items-center justify-start pl-[6%] sm:pl-[10%] opacity-[0.06]"
+    aria-hidden="true"
+  >
+    <span class="font-display text-[clamp(11rem,34vw,30rem)] leading-[0.82] font-black tracking-[0.08em] text-white whitespace-nowrap">
+      LE<span class="ml-[0.14em]">AD</span>
+    </span>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-6">
+    <div class="grid grid-cols-1 gap-12 border-b border-white/10 sm:py-32 pb-48 py-64 lg:grid-cols-2">
+      <div>
+        <p class="mb-6 flex items-center gap-2 text-sm">
+          <span class={`size-2.5 ${DOT_CLASS}`}></span>
+          Open to new projects
+        </p>
+        <h2 class="mb-6 text-[clamp(2.5rem,6vw,4rem)] leading-[1.05] font-bold tracking-tight text-white">
+          Have a project in mind?
+        </h2>
+        <p class="mb-10 max-w-[44ch] leading-[1.8] text-neutral-400">
+          {SITE_NAME} is a curated index of software resources, built and
+          maintained by Fakhir, a freelance web developer and designer. Let's
+          make something useful together.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href="#contact"
+            class="group inline-flex cursor-pointer items-center gap-1.5 rounded-sm bg-[#d9c9a8] px-7 py-4.5 text-sm font-semibold text-[#141414] shadow-[0_8px_24px_-8px_rgba(217,201,168,0.35)] transition-[transform,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-0.5 hover:bg-[#e4d6b8] hover:shadow-[0_14px_28px_-8px_rgba(217,201,168,0.45)] active:translate-y-0 active:scale-[0.98] active:duration-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d9c9a8] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          >
+            <span>Let's talk</span>
+            <span
+              class="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+              aria-hidden="true"
+            >
+              →
+            </span>
+          </a>
+          <a
+            href={CV_URL}
+            class="group inline-flex cursor-pointer items-center gap-1 rounded-sm px-5 py-4.5 text-sm font-semibold text-white transition-[transform,color,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:bg-white/[0.06] hover:text-neutral-200 active:translate-y-0 active:scale-[0.98] active:duration-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          >
+            <span>Download CV</span>
+            <span
+              class="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
+              aria-hidden="true"
+            >
+              ↗
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-10 sm:grid-cols-4">
+        {COLUMNS.map((column) => (
+          <div>
+            <p class={HEADING_CLASS}>{column.heading}</p>
+            {column.links.map((link) => (
+              <a href={link.href} class={LINK_CLASS}>
+                {link.label}
+              </a>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="flex flex-col justify-between gap-8 border-b border-white/10 py-12 lg:flex-row">
+      <div class="max-w-[48ch]">
+        <p class="mb-3 text-xs text-neutral-500">Based in</p>
+        <p class="leading-[1.8] text-neutral-400">
+          Karachi, Pakistan. Collecting the tools, docs and assets worth using,
+          and keeping the index fresh. Working with teams and clients worldwide,
+          remotely.
+        </p>
+      </div>
+      <div class="flex flex-col gap-4 sm:flex-row">
+        <div class={CARD_CLASS}>
+          <span
+            class={`absolute top-3 right-3 z-10 size-4 ${CARD_DOT_CLASS}`}
+          ></span>
+          <div
+            class="pointer-events-none absolute top-3 left-4 right-10 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] text-white/25"
+            aria-hidden="true"
+          >
+            <span>IDX.01</span>
+            <span>•••</span>
+          </div>
+          <div
+            class="pointer-events-none absolute inset-x-4 top-8 bottom-12 flex items-end gap-1 opacity-15"
+            aria-hidden="true"
+          >
+            <span class="h-2.5 w-1 rounded-xs bg-white/60"></span>
+            <span class="h-4 w-1 rounded-xs bg-white/40"></span>
+            <span class="h-3 w-1 rounded-xs bg-white/70"></span>
+            <span class="h-5 w-1 rounded-xs bg-white/50"></span>
+            <span class="h-2 w-1 rounded-xs bg-white/35"></span>
+            <span class="h-4.5 w-1 rounded-xs bg-white/65"></span>
+            <span class="h-3.5 w-1 rounded-xs bg-white/45"></span>
+          </div>
+          <p class="relative z-10 text-sm font-semibold text-white">
+            {LOCATION}
+          </p>
+          <p
+            class="relative z-10 text-xs text-neutral-500"
+            data-clock
+            data-timezone={TIME_ZONE}
+            data-suffix={` ${TIME_ZONE_LABEL}`}
+          ></p>
+        </div>
+        <div class={CARD_CLASS}>
+          <span
+            class={`absolute top-3 right-3 z-10 size-4 ${CARD_DOT_CLASS}`}
+          ></span>
+          <div
+            class="pointer-events-none absolute top-3 left-4 right-10 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] text-white/25"
+            aria-hidden="true"
+          >
+            <span>LOC.02</span>
+            <span>•••</span>
+          </div>
+          <div
+            class="pointer-events-none absolute inset-x-4 top-8 bottom-12 flex items-end gap-1 opacity-15"
+            aria-hidden="true"
+          >
+            <span class="h-3 w-1 rounded-xs bg-white/45"></span>
+            <span class="h-5 w-1 rounded-xs bg-white/65"></span>
+            <span class="h-2.5 w-1 rounded-xs bg-white/40"></span>
+            <span class="h-4 w-1 rounded-xs bg-white/70"></span>
+            <span class="h-3.5 w-1 rounded-xs bg-white/55"></span>
+            <span class="h-2 w-1 rounded-xs bg-white/35"></span>
+            <span class="h-4.5 w-1 rounded-xs bg-white/60"></span>
+          </div>
+          <p class="relative z-10 text-sm font-semibold text-white">
+            Your local time
+          </p>
+          <p class="relative z-10 text-xs text-neutral-500" data-clock></p>
+        </div>
+      </div>
+    </div>
+
+    <p class="py-6 text-center text-xs text-neutral-600">
+      © {YEAR} {SITE_NAME}. All rights reserved.
+    </p>
+  </div>
+</footer>
+<style>
+  /* 3.6s cycle: ~1.6s pulse + 2s pause between sweeps */
+  .status-pulse {
+    animation: node-pulse 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    will-change: opacity, transform;
+  }
+
+  .telemetry-card::before,
+  .telemetry-card::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(229, 231, 235, 0.7),
+      transparent
+    );
+    opacity: 0;
+  }
+
+  /* Top edge sweep */
+  .telemetry-card::before {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    animation: trace-top 3.6s linear infinite;
+  }
+
+  /* Bottom edge return sweep */
+  .telemetry-card::after {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    animation: trace-bottom 3.6s linear infinite;
+  }
+
+  @keyframes node-pulse {
+    0%,
+    55% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    25% {
+      opacity: 0.2;
+      transform: scale(0.82);
+    }
+    40% {
+      opacity: 0.95;
+      transform: scale(1.06);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* 0% -> 22% top sweep, 22% -> 44% bottom sweep, 44% -> 100% (~2s) rest */
+  @keyframes trace-top {
+    0% {
+      opacity: 0.9;
+      transform: translateX(-100%);
+    }
+    22% {
+      opacity: 0.9;
+      transform: translateX(100%);
+    }
+    22.1%,
+    100% {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes trace-bottom {
+    0%,
+    22% {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    22.1% {
+      opacity: 0.9;
+      transform: translateX(100%);
+    }
+    44% {
+      opacity: 0.9;
+      transform: translateX(-100%);
+    }
+    44.1%,
+    100% {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .status-pulse,
+    .telemetry-card::before,
+    .telemetry-card::after {
+      animation: none;
+      opacity: 0.85;
+      transform: none;
+    }
+
+    .telemetry-card::before,
+    .telemetry-card::after {
+      display: none;
+    }
+  }
+</style>
+<script>
+  const CLOCK_INTERVAL_MS = 60_000;
+
+  function formatTime(timeZone: string | undefined): string {
+    return new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone,
+    }).format(new Date());
+  }
+
+  function updateClocks(): void {
+    document
+      .querySelectorAll<HTMLElement>("[data-clock]")
+      .forEach((element) => {
+        const suffix = element.dataset.suffix ?? "";
+        element.textContent = `${formatTime(element.dataset.timezone)}${suffix}`;
+      });
+  }
+
+  updateClocks();
+  setInterval(updateClocks, CLOCK_INTERVAL_MS);
+</script>

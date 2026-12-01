@@ -1,0 +1,57 @@
+---
+import Container from "./Container.astro";
+import { NAV_LINKS } from "../config/content";
+import { SITE } from "../config/site";
+const currentPath: string = Astro.url.pathname;
+
+const LINK_BASE =
+  "text-small p-3 font-semibold tracking-[0.025em] transition-colors duration-200";
+const LINK_ACTIVE = "text-red-500";
+const LINK_IDLE = "text-ink-muted hover:text-ink";
+---
+
+<nav class="sticky top-0 z-50 border-b border-rule bg-page/60 backdrop-blur-lg py-2">
+  <Container>
+    <div class="flex items-center justify-between gap-8">
+      <a
+        href="/"
+        aria-label={SITE.name}
+        class="size-9 p-9 shrink-0 rounded-full bg-[linear-gradient(90deg,#fff_50%,#ef4444_50%)]"
+      ></a>
+
+      <div class="flex items-center gap-8">
+        <ul class="hidden gap-2 sm:flex">
+          {NAV_LINKS.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class={`${LINK_BASE} ${link.href === currentPath ? LINK_ACTIVE : LINK_IDLE}`}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <label class="hidden w-64 items-center justify-between bg-white/5 px-6 py-5 text-small text-ink focus-within:bg-white/10 md:flex">
+          <input
+            type="search"
+            placeholder="Search Reports"
+            class="w-full bg-transparent font-medium outline-none placeholder:text-ink"
+          />
+          <svg
+            class="size-4 shrink-0 text-ink-muted"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+        </label>
+      </div>
+    </div>
+  </Container>
+</nav>

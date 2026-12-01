@@ -1,0 +1,11 @@
+---
+interface Props {
+  readonly class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<h2 class:list={['font-serif text-heading text-balance text-ink', className]}>
+  <slot />
+</h2>

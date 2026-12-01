@@ -1,0 +1,50 @@
+---
+import Container from "./Container.astro";
+import SectionHeading from "./SectionHeading.astro";
+import Prose from "./Prose.astro";
+import ContactForm from "./ContactForm.svelte";
+import { PRICING } from "../config/content";
+---
+
+<section
+  id="contact"
+  class="relative border-t border-rule bg-form py-14 before:pointer-events-none before:absolute before:inset-0 before:bg-[radial-gradient(ellipse_60%_40%_at_70%_50%,rgba(184,144,106,0.04)_0%,transparent_70%)] sm:py-48"
+>
+  <Container class="relative z-1">
+    <div class="flex flex-col gap-10 md:flex-row md:items-start md:gap-16">
+      <div class="w-full md:w-5/12 md:shrink-0">
+        <SectionHeading>Start with your data</SectionHeading>
+        <Prose class="mt-4">
+          Tell us what you have and we will tell you what we can do with it.
+        </Prose>
+
+        <div id="pricing" class="mt-12">
+          <h3 class="font-display text-2xl font-semibold text-ink">Pricing</h3>
+          <div class="mt-6">
+            {PRICING.map((row) => (
+              <div class="grid grid-cols-2 items-center border-t border-rule py-5 last:border-b">
+                <span class="text-body text-ink-muted">{row.range}</span>
+                <span
+                  class:list={[
+                    "text-right text-body font-semibold",
+                    row.highlight ? "text-bronze" : "text-ink",
+                  ]}
+                >
+                  {row.price}
+                </span>
+              </div>
+            ))}
+          </div>
+          <p class="mt-5 text-small text-ink-muted">
+            Messy or multi-format data may adjust tier. We confirm before
+            starting.
+          </p>
+        </div>
+      </div>
+
+      <div class="w-full min-w-0 md:flex-1">
+        <ContactForm client:load />
+      </div>
+    </div>
+  </Container>
+</section>

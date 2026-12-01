@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Clearline Data — Lead Recovery & Data Cleanup for Real Estate</title>
+  <meta name="description" content="We clean your lead data, classify it, and hand it back ready for your sales team." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --color-page-bg: #0A0A0A;
+      --color-hero-bg: #0D0D0D;
+      --color-section-alt: #111111;
+      --color-section-mid: #0F0F0F;
+      --color-bronze: #B8906A;
+      --color-bronze-light: #D4AC88;
+      --color-bronze-dim: #8A6440;
+      --color-text: #F4F2EE;
+      --color-text-sub: #C4C0B8;
+      --color-text-muted: #555550;
+      --color-rule: #1C1C1C;
+      --color-rule-bright: #252525;
+      --color-form-bg: #0D0D0D;
+      --color-input-bg: #0A0A0A;
+      --color-input-border: #333333;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--color-page-bg);
+      color: var(--color-text);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      background-color: var(--color-page-bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-wrap: break-word;
+    }
+
+    /* Rule separator */
+    .rule { border: none; border-top: 1px solid var(--color-rule); }
+
+    /* Bronze accent bar */
+    .accent-bar {
+      display: inline-block;
+      width: 2rem;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-bronze), var(--color-bronze-dim));
+      margin-bottom: 1.25rem;
+    }
+
+    /* Section rhythm */
+    section { padding-block: 5rem; }
+    @media (max-width: 640px) { section { padding-block: 3.5rem; } }
+
+    .container {
+      max-width: 1100px;
+      margin-inline: auto;
+      padding-inline: 2rem;
+    }
+    @media (max-width: 640px) { .container { padding-inline: 1.25rem; } }
+
+    /* Hero headline */
+    .hero-headline {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(2.75rem, 1.5rem + 4.5vw, 5rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      color: var(--color-text);
+    }
+
+    /* Section heading */
+    .section-heading {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(1.75rem, 1rem + 2.5vw, 2.75rem);
+      line-height: 1.18;
+      text-wrap: balance;
+      color: var(--color-text);
+    }
+
+    .stat-value {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+      line-height: 1;
+      color: var(--color-text);
+    }
+
+    .prose {
+      font-size: clamp(0.9375rem, 0.875rem + 0.3vw, 1.0625rem);
+      line-height: 1.8;
+      color: var(--color-text-sub);
+      max-width: 62ch;
+      text-wrap: pretty;
+    }
+
+    /* Label eyebrow */
+    .eyebrow {
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      color: var(--color-bronze);
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    /* Service row */
+    .service-row {
+      border-top: 1px solid var(--color-rule);
+      padding-block: 1.875rem;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+    }
+    .service-row:last-child { border-bottom: 1px solid var(--color-rule); }
+    @media (max-width: 700px) {
+      .service-row { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+
+    /* Buttons — 12px radius */
+    .btn-bronze {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #B8906A 0%, #9A7250 100%);
+      color: #0A0A0A;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 0.8125rem 1.75rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.18s, box-shadow 0.18s;
+      box-shadow: 0 2px 16px rgba(184,144,106,0.18);
+    }
+    .btn-bronze:hover {
+      opacity: 0.88;
+      box-shadow: 0 4px 24px rgba(184,144,106,0.28);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--color-rule-bright);
+      color: var(--color-text-sub);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.8125rem 1.75rem;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: border-color 0.18s, color 0.18s, background 0.18s;
+      background: transparent;
+    }
+    .btn-outline:hover {
+      border-color: var(--color-bronze-dim);
+      color: var(--color-text);
+      background: rgba(184,144,106,0.05);
+    }
+
+    /* Stack tags */
+    .stack-tag {
+      display: inline-block;
+      border: 1px solid var(--color-rule-bright);
+      border-radius: 6px;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      font-family: 'Inter', monospace;
+      background: rgba(255,255,255,0.02);
+    }
+
+    /* Pricing row */
+    .price-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-block: 1.125rem;
+      border-top: 1px solid var(--color-rule);
+      align-items: center;
+    }
+    .price-row:last-child { border-bottom: 1px solid var(--color-rule); }
+
+    /* Form inputs — bordered box style */
+    .form-field {
+      position: relative;
+    }
+
+    .form-label {
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      color: var(--color-text-muted);
+      display: block;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--color-input-bg);
+      border: 1px solid var(--color-input-border);
+      border-radius: 10px;
+      padding: 0.8125rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9375rem;
+      color: var(--color-text);
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+      -webkit-appearance: none;
+    }
+    .form-input::placeholder { color: #3A3A3A; }
+    .form-input:focus {
+      border-color: var(--color-bronze-dim);
+      box-shadow: 0 0 0 3px rgba(184,144,106,0.1);
+    }
+
+    textarea.form-input {
+      resize: vertical;
+      min-block-size: 7rem;
+      line-height: 1.6;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 1.0625rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color 0.18s;
+      letter-spacing: 0.025em;
+    }
+    .nav-links a:hover { color: var(--color-text); }
+
+    @media (max-width: 600px) { .nav-links { display: none; } }
+
+    /* Stats grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--color-rule-bright);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    @media (max-width: 700px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-cell {
+      padding: 2.25rem 2rem;
+      border-right: 1px solid var(--color-rule-bright);
+      background: linear-gradient(160deg, rgba(255,255,255,0.025) 0%, transparent 60%);
+    }
+    .stat-cell:last-child { border-right: none; }
+    @media (max-width: 700px) {
+      .stat-cell:nth-child(2) { border-right: none; }
+      .stat-cell:nth-child(3) { border-top: 1px solid var(--color-rule-bright); }
+      .stat-cell:nth-child(4) { border-top: 1px solid var(--color-rule-bright); border-right: none; }
+    }
+
+    /* Footer — reference style */
+    footer {
+      background: #080808;
+      border-top: 1px solid var(--color-rule);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 3rem;
+      padding-block: 4rem;
+      border-bottom: 1px solid var(--color-rule);
+    }
+    @media (max-width: 800px) {
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      .footer-top { grid-template-columns: 1fr; }
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-col-heading {
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-link {
+      display: block;
+      font-size: 0.875rem;
+      color: #3A3A38;
+      text-decoration: none;
+      margin-bottom: 0.6rem;
+      transition: color 0.18s;
+    }
+    .footer-link:hover { color: var(--color-text-sub); }
+
+    /* Form section */
+    .form-section-bg {
+      background: var(--color-form-bg);
+      border-top: 1px solid var(--color-rule);
+      position: relative;
+    }
+    .form-section-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 40% at 70% 50%, rgba(184,144,106,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Section alt subtle gradient */
+    .section-alt-bg {
+      background: linear-gradient(180deg, #111111 0%, #0F0F0F 100%);
+      border-top: 1px solid var(--color-rule);
+    }
+
+    /* Hero gradient — deep dark purple-blue */
+    .hero-bg {
+      background: linear-gradient(155deg, #0E0A1A 0%, #0A091C 35%, #080818 65%, #07060F 100%);
+      border-bottom: 1px solid #1A1530;
+    }
+
+    /* Hero lavender buttons */
+    .btn-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      border: 3px solid #C4B8D8;
+      color: #C4B8D8;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 0.75rem 1.625rem;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+    }
+    .btn-hero-primary:hover {
+      background: rgba(196,184,216,0.1);
+      border-color: #D8CEED;
+      color: #EDE8F5;
+    }
+
+    .btn-hero-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      border: 3px solid rgba(196,184,216,0.28);
+      color: rgba(196,184,216,0.6);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 0.75rem 1.625rem;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.18s, color 0.18s, background 0.18s;
+    }
+    .btn-hero-outline:hover {
+      border-color: rgba(196,184,216,0.55);
+      color: #C4B8D8;
+      background: rgba(196,184,216,0.05);
+    }
+
+    /* Form submit — gold shine */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(130deg, #D4A74A 0%, #B8880A 40%, #E8C060 70%, #C49020 100%);
+      color: #0A0A0A;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 0.875rem 2rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.18s, box-shadow 0.18s;
+      box-shadow: 0 2px 20px rgba(212,167,74,0.25), inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .btn-gold:hover {
+      opacity: 0.9;
+      box-shadow: 0 4px 32px rgba(212,167,74,0.38), inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+        <span style="font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.05em; color: var(--color-text);">Clearline Data</span>
+        <ul class="nav-links">
+          <li><a href="#services">What We Do</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-bg" style="padding-block: 7.5rem 6rem;">
+    <div class="container">
+      <div style="max-width: 860px;">
+        <p class="eyebrow" style="margin-bottom: 2rem; color: #9B8FC0;">Karachi, Pakistan — Data Ops for Real Estate</p>
+        <h1 class="hero-headline">Your leads aren't dead.<br>They're just buried.</h1>
+        <p class="prose" style="margin-top: 1.875rem; max-width: 54ch;">Real estate offices in Karachi are sitting on thousands of leads they already paid for — lost in WhatsApp threads, broken spreadsheets, and old OLX inquiries. We recover, clean, and organize them so your sales team knows exactly who to call Monday morning.</p>
+        <div style="display: flex; gap: 0.875rem; margin-top: 2.5rem; flex-wrap: wrap; align-items: center;">
+          <a href="#contact" class="btn-hero-primary">Get Your Data Cleaned</a>
+          <a href="#pricing" class="btn-hero-outline">See Pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section style="background-color: var(--color-page-bg); border-top: 1px solid var(--color-rule);">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start;">
+        <div>
+          <div class="accent-bar"></div>
+          <h2 class="section-heading">The problem no one talks about</h2>
+        </div>
+        <div>
+          <p class="prose" style="font-size: clamp(1rem, 0.9rem + 0.4vw, 1.1875rem); line-height: 1.82;">You spent money on Zameen ads, OLX listings, Facebook campaigns. The leads came in. Someone replied once. Then they disappeared into a WhatsApp chat nobody opens anymore.</p>
+          <p class="prose" style="margin-top: 1.25rem; font-size: clamp(1rem, 0.9rem + 0.4vw, 1.1875rem);">That is not a lead problem. That is a data problem. And it is fixable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVINCE -->
+  <section class="section-alt-bg">
+    <div class="container">
+      <div class="accent-bar"></div>
+      <h2 class="section-heading" style="max-width: 46ch;">You already have the leads.<br>We make them usable.</h2>
+      <p class="prose" style="margin-top: 1.5rem; max-width: 60ch;">Most agencies sell you new leads. We recover the ones you paid for and lost. Hand us your WhatsApp exports, Excel files, OLX and Zameen inquiries — whatever the mess. We run it through our pipeline, classify every contact, and hand back a clean prioritized list sorted from hottest to coldest. Your sales team opens it and starts calling. No guesswork.</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section style="background-color: var(--color-page-bg); border-top: 1px solid var(--color-rule);">
+    <div class="container">
+      <p class="eyebrow" style="margin-bottom: 3rem;">What unclean data costs you</p>
+      <div class="stats-grid">
+        <div class="stat-cell">
+          <div class="stat-value" style="color: var(--color-bronze);">60%</div>
+          <p style="font-size: 0.8125rem; color: var(--color-text-muted); margin-top: 0.875rem; line-height: 1.55;">of real estate leads never get a second follow-up</p>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-value" style="color: var(--color-text);">3×</div>
+          <p style="font-size: 0.8125rem; color: var(--color-text-muted); margin-top: 0.875rem; line-height: 1.55;">more revenue from recovered leads vs new ad spend</p>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-value" style="color: var(--color-text);">1 day</div>
+          <p style="font-size: 0.8125rem; color: var(--color-text-muted); margin-top: 0.875rem; line-height: 1.55;">turnaround on full lead list cleanup</p>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-value" style="color: var(--color-bronze);">PKR 0</div>
+          <p style="font-size: 0.8125rem; color: var(--color-text-muted); margin-top: 0.875rem; line-height: 1.55;">extra ad budget needed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section-alt-bg">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; margin-bottom: 3rem;">
+        <div>
+          <div class="accent-bar"></div>
+          <h2 class="section-heading">What we do</h2>
+        </div>
+        <div></div>
+      </div>
+      <div class="service-row">
+        <p style="font-size: 0.9375rem; font-weight: 600; color: var(--color-text);">Lead Recovery &amp; Cleanup</p>
+        <p class="prose" style="max-width: none;">We take your raw scattered lead data from any source and clean it. Duplicates removed, contacts classified, sources identified, priority assigned.</p>
+      </div>
+      <div class="service-row">
+        <p style="font-size: 0.9375rem; font-weight: 600; color: var(--color-text);">Lead Classification</p>
+        <p class="prose" style="max-width: none;">Every lead gets a status — hot, warm, cold, dead, no response — with age tagging. New, week ago, month ago, year ago.</p>
+      </div>
+      <div class="service-row">
+        <p style="font-size: 0.9375rem; font-weight: 600; color: var(--color-text);">Source Analytics</p>
+        <p class="prose" style="max-width: none;">We show you which platform is sending your best leads — Zameen, OLX, WhatsApp, referral, Facebook. So you know where to put your money next.</p>
+      </div>
+      <div class="service-row">
+        <p style="font-size: 0.9375rem; font-weight: 600; color: var(--color-text);">One Page Lead Form</p>
+        <p class="prose" style="max-width: none;">A clean tight form for your website that captures leads properly from day one. Feeds directly into a structured sheet. No more messy WhatsApp dumps.</p>
+      </div>
+      <div class="service-row">
+        <p style="font-size: 0.9375rem; font-weight: 600; color: var(--color-text);">One Page Website</p>
+        <p class="prose" style="max-width: none;">A fast clean hosted page for your office. Professional enough to send when someone asks for your website. Monthly hosting included.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section style="background-color: var(--color-page-bg); border-top: 1px solid var(--color-rule);">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start;">
+        <div>
+          <div class="accent-bar"></div>
+          <h2 class="section-heading">Our pipeline</h2>
+        </div>
+        <div>
+          <p class="prose" style="max-width: 58ch;">We use Python to process your data at scale — cleaning, deduplication, classification, and URL verification all automated. Leads with dead listing pages are automatically flagged. Output is a clean structured Excel file sorted by priority, ready to hand to your sales team. No manual guesswork, no half-done spreadsheets.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem;">
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">Pandas</span>
+            <span class="stack-tag">HTTP verification</span>
+            <span class="stack-tag">Excel output</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section-alt-bg">
+    <div class="container">
+      <div class="accent-bar"></div>
+      <h2 class="section-heading">Pricing</h2>
+      <div style="margin-top: 2.5rem; max-width: 560px;">
+        <div class="price-row">
+          <span style="font-size: 0.9375rem; color: var(--color-text-muted);">500 – 1,000 rows</span>
+          <span style="font-size: 0.9375rem; font-weight: 600; color: var(--color-text); text-align: right;">PKR 15,000</span>
+        </div>
+        <div class="price-row">
+          <span style="font-size: 0.9375rem; color: var(--color-text-muted);">1,000 – 2,000 rows</span>
+          <span style="font-size: 0.9375rem; font-weight: 600; color: var(--color-text); text-align: right;">PKR 25,000</span>
+        </div>
+        <div class="price-row">
+          <span style="font-size: 0.9375rem; color: var(--color-text-muted);">2,000 – 3,000 rows</span>
+          <span style="font-size: 0.9375rem; font-weight: 600; color: var(--color-text); text-align: right;">PKR 35,000</span>
+        </div>
+        <div class="price-row">
+          <span style="font-size: 0.9375rem; color: var(--color-text-muted);">3,000 – 5,000 rows</span>
+          <span style="font-size: 0.9375rem; font-weight: 600; color: var(--color-text); text-align: right;">PKR 50,000</span>
+        </div>
+        <div class="price-row">
+          <span style="font-size: 0.9375rem; color: var(--color-text-muted);">5,000+ rows</span>
+          <span style="font-size: 0.9375rem; font-weight: 600; color: var(--color-bronze); text-align: right;">PKR 75,000+</span>
+        </div>
+      </div>
+      <p style="font-size: 0.8125rem; color: var(--color-text-muted); margin-top: 1.25rem;">Messy or multi-format data may adjust tier. We confirm before starting.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section class="form-section-bg" id="contact">
+    <div class="container" style="position: relative; z-index: 1;">
+      <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start;">
+        <div>
+          <div class="accent-bar"></div>
+          <h2 class="section-heading">Start with your data</h2>
+          <p class="prose" style="margin-top: 1rem;">Tell us what you have and we will tell you what we can do with it.</p>
+        </div>
+        <div>
+          <form id="contact-form" style="display: flex; flex-direction: column; gap: 1.5rem;" onsubmit="handleSubmit(event)">
+            <div class="form-field">
+              <label class="form-label">Your Name</label>
+              <input class="form-input" type="text" name="name" placeholder="Ahmed Khan" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label">Business Name</label>
+              <input class="form-input" type="text" name="business" placeholder="Your real estate office" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label">WhatsApp Number</label>
+              <input class="form-input" type="tel" name="phone" placeholder="+92 300 0000000" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label">What data do you have?</label>
+              <textarea class="form-input" name="data" rows="4" placeholder="WhatsApp exports, Excel sheets, OLX leads, Zameen inquiries — describe what you have" required></textarea>
+            </div>
+            <div style="margin-top: 0.5rem;">
+              <button type="submit" class="btn-gold">Send on WhatsApp</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <!-- Brand col -->
+        <div>
+          <p style="font-size: 0.9375rem; font-weight: 600; color: var(--color-text); letter-spacing: 0.04em; margin-bottom: 0.75rem;">Clearline Data</p>
+          <p style="font-size: 0.8125rem; color: #3A3A38; max-width: 26ch; line-height: 1.65;">Data cleanup and lead recovery for real estate offices in Karachi.</p>
+          <p style="margin-top: 1.5rem; font-size: 0.8125rem; color: #3A3A38;">WhatsApp<br><a href="https://wa.me/923000000000" style="color: var(--color-bronze); text-decoration: none; font-size: 0.875rem;">+92 300 0000000</a></p>
+        </div>
+        <!-- Services -->
+        <div>
+          <p class="footer-col-heading">Services</p>
+          <a href="#services" class="footer-link">Lead Recovery</a>
+          <a href="#services" class="footer-link">Lead Classification</a>
+          <a href="#services" class="footer-link">Source Analytics</a>
+          <a href="#services" class="footer-link">Lead Form</a>
+          <a href="#services" class="footer-link">One Page Site</a>
+        </div>
+        <!-- Company -->
+        <div>
+          <p class="footer-col-heading">Company</p>
+          <a href="#" class="footer-link">About</a>
+          <a href="#pricing" class="footer-link">Pricing</a>
+          <a href="#pipeline" class="footer-link">Our Pipeline</a>
+        </div>
+        <!-- Contact -->
+        <div>
+          <p class="footer-col-heading">Get in touch</p>
+          <a href="#contact" class="footer-link">Start a project</a>
+          <a href="https://wa.me/923000000000" class="footer-link">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="font-size: 0.75rem; color: #242424;">© 2026 Clearline Data. Karachi, Pakistan.</p>
+        <p style="font-size: 0.75rem; color: #242424;">Real estate data ops.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const name = form.name.value.trim();
+      const business = form.business.value.trim();
+      const phone = form.phone.value.trim();
+      const data = form.data.value.trim();
+      const msg = encodeURIComponent(
+        `Hi, I'd like to get my data cleaned.\n\nName: ${name}\nBusiness: ${business}\nMy WhatsApp: ${phone}\n\nData I have:\n${data}`
+      );
+      window.open(`https://wa.me/923000000000?text=${msg}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>
