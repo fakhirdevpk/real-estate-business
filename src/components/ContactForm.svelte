@@ -30,16 +30,16 @@
   ];
 
   type Field = {
-    name: string;
-    label: string;
-    kind: "text" | "tel" | "select" | "textarea" | "file";
-    placeholder: string;
-    icon: Component;
-    options?: string[];
-    half?: boolean;
+    readonly name: string;
+    readonly label: string;
+    readonly kind: "text" | "tel" | "select" | "textarea" | "file";
+    readonly placeholder: string;
+    readonly icon: Component;
+    readonly options?: readonly string[];
+    readonly half?: boolean;
   };
 
-  const FIELDS: Field[] = [
+  const FIELDS: readonly Field[] = [
     {
       name: "name",
       label: "Your name",
@@ -238,160 +238,162 @@
   };
 </script>
 
-<form
-  class="grid grid-cols-1 gap-x-4 gap-y-1.5 sm:grid-cols-2"
-  onsubmit={submit}
-  oninput={clearError}
-  novalidate
->
-  {#each FIELDS as field (field.name)}
-    {@const Icon = field.icon}
-    <div class="min-w-0 {field.half ? '' : 'sm:col-span-2'}">
-      <label
-        for={field.name}
-        class="mb-2 block text-micro font-medium tracking-widest text-white/70 uppercase"
-      >
-        {field.label}
-      </label>
+<div class="relative">
+  <form
+    class="relative z-10 grid grid-cols-1 gap-x-4 gap-y-1.5 sm:grid-cols-2"
+    onsubmit={submit}
+    oninput={clearError}
+    novalidate
+  >
+    {#each FIELDS as field (field.name)}
+      {@const Icon = field.icon}
+      <div class="min-w-0 {field.half ? '' : 'sm:col-span-2'}">
+        <label
+          for={field.name}
+          class="mb-2 block text-micro font-medium tracking-widest text-white/70 uppercase"
+        >
+          {field.label}
+        </label>
 
-      {#if field.kind === "textarea"}
-        <div class="relative">
-          <Icon
-            class="pointer-events-none absolute left-3.5 top-3.75 size-4 text-white/50"
-            aria-hidden="true"
-          />
-          <textarea
-            id={field.name}
-            name={field.name}
-            rows="3"
-            placeholder={field.placeholder}
-            aria-invalid={errors[field.name] ? "true" : undefined}
-            class="{INPUT_CLASS} min-h-20 resize-y leading-[1.6] {errors[
-              field.name
-            ]
-              ? 'border-red-400'
-              : ''}"></textarea>
-        </div>
-      {:else if field.kind === "select"}
-        <div class="relative">
-          <Icon
-            class="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-white/50"
-            aria-hidden="true"
-          />
-          <select
-            id={field.name}
-            name={field.name}
-            aria-invalid={errors[field.name] ? "true" : undefined}
-            class="{INPUT_CLASS} cursor-pointer pr-10 {errors[field.name]
-              ? 'border-red-400'
-              : ''}"
-          >
-            <option value="">{field.placeholder}</option>
-            {#each field.options ?? [] as option}
-              <option value={option}>{option} rows</option>
-            {/each}
-          </select>
-          <ChevronDown
-            class="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-white/60"
-            aria-hidden="true"
-          />
-        </div>
-      {:else if field.kind === "file"}
-        {#if !file}
-          <label
-            for={field.name}
-            ondragover={(e) => {
-              e.preventDefault();
-              dragging = true;
-            }}
-            ondragleave={() => (dragging = false)}
-            ondrop={onDrop}
-            class="flex cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded border border-dashed px-4 py-3.5 transition-[border-color,background-color] duration-200 {dragging
-              ? 'border-bronze bg-white/[0.06]'
-              : 'border-white/25 bg-page hover:border-white/40 hover:bg-white/[0.03]'} {errors.file
-              ? 'border-red-400'
-              : ''}"
-          >
-            <span
-              class="inline-flex items-center gap-2.5 text-body font-medium text-ink"
-            >
-              <Icon class="size-4 text-white/65" aria-hidden="true" />
-              Choose file
-            </span>
-            <span class="text-small text-white/60">
-              or drop · 1 file · {ALLOWED_EXTENSIONS.join(" ")} · max {MAX_FILE_MB}MB
-            </span>
-          </label>
-        {:else}
-          <div
-            class="flex items-center justify-between gap-3 rounded border border-white/20 bg-page px-4 py-3.5 text-small"
-          >
-            <span class="inline-flex min-w-0 items-center gap-2.5">
-              <FileSpreadsheet
-                class="size-4 shrink-0 text-white/65"
-                aria-hidden="true"
-              />
-              <span class="truncate text-body text-ink">{file.name}</span>
-            </span>
-            <span class="flex shrink-0 items-center gap-3 text-white/65">
-              {formatSize(file.size)}
-              <button
-                type="button"
-                class="cursor-pointer transition-colors duration-200 hover:text-ink"
-                aria-label="Remove {file.name}"
-                onclick={removeFile}
-              >
-                <X class="size-4" aria-hidden="true" />
-              </button>
-            </span>
+        {#if field.kind === "textarea"}
+          <div class="relative">
+            <Icon
+              class="pointer-events-none absolute left-3.5 top-3.75 size-4 text-white/50"
+              aria-hidden="true"
+            />
+            <textarea
+              id={field.name}
+              name={field.name}
+              rows="3"
+              placeholder={field.placeholder}
+              aria-invalid={errors[field.name] ? "true" : undefined}
+              class="{INPUT_CLASS} min-h-20 resize-y leading-[1.6] {errors[
+                field.name
+              ]
+                ? 'border-red-400'
+                : ''}"></textarea>
           </div>
-        {/if}
+        {:else if field.kind === "select"}
+          <div class="relative">
+            <Icon
+              class="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-white/50"
+              aria-hidden="true"
+            />
+            <select
+              id={field.name}
+              name={field.name}
+              aria-invalid={errors[field.name] ? "true" : undefined}
+              class="{INPUT_CLASS} cursor-pointer pr-10 {errors[field.name]
+                ? 'border-red-400'
+                : ''}"
+            >
+              <option value="">{field.placeholder}</option>
+              {#each field.options ?? [] as option}
+                <option value={option}>{option} rows</option>
+              {/each}
+            </select>
+            <ChevronDown
+              class="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-white/60"
+              aria-hidden="true"
+            />
+          </div>
+        {:else if field.kind === "file"}
+          {#if !file}
+            <label
+              for={field.name}
+              ondragover={(e) => {
+                e.preventDefault();
+                dragging = true;
+              }}
+              ondragleave={() => (dragging = false)}
+              ondrop={onDrop}
+              class="flex cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded border border-dashed px-4 py-3.5 transition-[border-color,background-color] duration-200 {dragging
+                ? 'border-bronze bg-white/[0.06]'
+                : 'border-white/25 bg-page hover:border-white/40 hover:bg-white/[0.03]'} {errors.file
+                ? 'border-red-400'
+                : ''}"
+            >
+              <span
+                class="inline-flex items-center gap-2.5 text-body font-medium text-ink"
+              >
+                <Icon class="size-4 text-white/65" aria-hidden="true" />
+                Choose file
+              </span>
+              <span class="text-small text-white/60">
+                or drop · 1 file · {ALLOWED_EXTENSIONS.join(" ")} · max {MAX_FILE_MB}MB
+              </span>
+            </label>
+          {:else}
+            <div
+              class="flex items-center justify-between gap-3 rounded border border-white/20 bg-page px-4 py-3.5 text-small"
+            >
+              <span class="inline-flex min-w-0 items-center gap-2.5">
+                <FileSpreadsheet
+                  class="size-4 shrink-0 text-white/65"
+                  aria-hidden="true"
+                />
+                <span class="truncate text-body text-ink">{file.name}</span>
+              </span>
+              <span class="flex shrink-0 items-center gap-3 text-white/65">
+                {formatSize(file.size)}
+                <button
+                  type="button"
+                  class="cursor-pointer transition-colors duration-200 hover:text-ink"
+                  aria-label="Remove {file.name}"
+                  onclick={removeFile}
+                >
+                  <X class="size-4" aria-hidden="true" />
+                </button>
+              </span>
+            </div>
+          {/if}
 
-        <input
-          id={field.name}
-          name={field.name}
-          bind:this={fileInput}
-          type="file"
-          accept={ALLOWED_EXTENSIONS.join(",")}
-          class="sr-only"
-          aria-invalid={errors.file ? "true" : undefined}
-          onchange={(e) => pickFile(e.currentTarget.files)}
-        />
-      {:else}
-        <div class="relative">
-          <Icon
-            class="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-white/50"
-            aria-hidden="true"
-          />
           <input
             id={field.name}
             name={field.name}
-            type={field.kind}
-            placeholder={field.placeholder}
-            aria-invalid={errors[field.name] ? "true" : undefined}
-            class="{INPUT_CLASS} {errors[field.name] ? 'border-red-400' : ''}"
+            bind:this={fileInput}
+            type="file"
+            accept={ALLOWED_EXTENSIONS.join(",")}
+            class="sr-only"
+            aria-invalid={errors.file ? "true" : undefined}
+            onchange={(e) => pickFile(e.currentTarget.files)}
           />
-        </div>
-      {/if}
+        {:else}
+          <div class="relative">
+            <Icon
+              class="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-white/50"
+              aria-hidden="true"
+            />
+            <input
+              id={field.name}
+              name={field.name}
+              type={field.kind}
+              placeholder={field.placeholder}
+              aria-invalid={errors[field.name] ? "true" : undefined}
+              class="{INPUT_CLASS} {errors[field.name] ? 'border-red-400' : ''}"
+            />
+          </div>
+        {/if}
 
-      {#if errors[field.name]}
-        <p class="mt-1.5 text-small text-red-400" role="alert">
-          {errors[field.name]}
-        </p>
-      {/if}
+        {#if errors[field.name]}
+          <p class="mt-1.5 text-small text-red-400" role="alert">
+            {errors[field.name]}
+          </p>
+        {/if}
+      </div>
+    {/each}
+
+    <div class="mt-3 w-full sm:col-span-2">
+      <button
+        type="submit"
+        class="group relative mt-4 inline-flex w-full max-w-100 cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded border border-white/15 bg-stone-900 px-8 py-5 text-button font-bold tracking-[0.03em] text-white shadow-[0_8px_24px_-6px_rgba(0,0,0,0.6)] transition-[transform,background-color,color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-black hover:shadow-[0_14px_30px_-8px_rgba(255,255,255,0.22)] active:translate-y-0 active:scale-[0.985] active:duration-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0 disabled:pointer-events-none disabled:opacity-50"
+      >
+        <Send
+          class="size-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          aria-hidden="true"
+        />
+        <span>Send on WhatsApp</span>
+      </button>
     </div>
-  {/each}
-
-  <div class="mt-3 w-100 sm:col-span-2">
-    <button
-      type="submit"
-      class="group relative mt-4 inline-flex w-135 max-w-135 cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded border border-white/15 bg-stone-900 px-8 py-5 text-button font-bold tracking-[0.03em] text-white shadow-[0_8px_24px_-6px_rgba(0,0,0,0.6)] transition-[transform,background-color,color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-black hover:shadow-[0_14px_30px_-8px_rgba(255,255,255,0.22)] active:translate-y-0 active:scale-[0.985] active:duration-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0 disabled:pointer-events-none disabled:opacity-50"
-    >
-      <Send
-        class="size-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-        aria-hidden="true"
-      />
-      <span>Send on WhatsApp</span>
-    </button>
-  </div>
-</form>
+  </form>
+</div>
