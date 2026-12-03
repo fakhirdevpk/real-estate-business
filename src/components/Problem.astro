@@ -3,57 +3,141 @@ import Container from "./Container.astro";
 import SectionHeading from "./SectionHeading.astro";
 import Prose from "./Prose.astro";
 
-interface Offset {
+type Tier = "hot" | "warm" | "cold";
+type Source = "WA" | "OLX" | "ZM" | "FB";
+
+interface Lead {
+  readonly source: Source;
+  readonly tier: Tier;
   readonly x: number;
   readonly y: number;
   readonly r: number;
+  readonly duplicateOf?: number;
 }
 
-interface Cell extends Offset {
+interface Card extends Lead {
+  readonly sx: number;
+  readonly sy: number;
   readonly delay: number;
 }
 
-const ROW_COUNT = 6;
-const COLUMN_COUNT = 3;
-const COLUMN_DELAY_S = 0.15;
+const DURATION_S = 10;
+const SWEEP_S = 2.5;
+const STAGE_WIDTH = 100;
+const STAGE_HEIGHT = 70;
+const CARD_WIDTH = 30;
+const CARD_HEIGHT = 8;
+const COLUMN_PITCH = 35;
+const HEADER_HEIGHT = 10;
+const ROW_PITCH = 10;
+const GLOW_RGB = "200 190 235";
+const GRID_PX = 40;
 
-const SCATTER: readonly Offset[] = [
-  { x: -200, y: -60, r: -25 },
-  { x: 120, y: 70, r: 30 },
-  { x: -60, y: -90, r: 15 },
-  { x: 180, y: -40, r: -35 },
-  { x: -140, y: 60, r: 20 },
-  { x: 40, y: 95, r: -15 },
-  { x: -220, y: 20, r: 35 },
-  { x: 90, y: -85, r: -20 },
-  { x: 210, y: 55, r: 25 },
-  { x: -90, y: 90, r: -30 },
-  { x: 150, y: -70, r: 10 },
-  { x: -30, y: -50, r: 40 },
-  { x: 230, y: -20, r: -10 },
-  { x: -170, y: -85, r: 28 },
-  { x: 60, y: 60, r: -38 },
-  { x: -110, y: -30, r: 18 },
-  { x: 10, y: 100, r: -22 },
-  { x: 190, y: 85, r: 32 },
+const TIERS: readonly Tier[] = ["hot", "warm", "cold"];
+const COLUMN: Record<Tier, number> = { hot: 0, warm: 1, cold: 2 };
+const TIER_LABEL: Record<Tier, string> = {
+  hot: "Hot",
+  warm: "Warm",
+  cold: "Cold",
+};
+const TIER_DOT: Record<Tier, string> = {
+  hot: "bg-lavender",
+  warm: "bg-lavender/60",
+  cold: "bg-lavender/30",
+};
+
+// Originals first, duplicates last. duplicateOf = index of original.
+const LEADS: readonly Lead[] = [
+  { source: "WA", tier: "hot", x: 8, y: 6, r: -8 },
+  { source: "ZM", tier: "hot", x: 52, y: 44, r: 6 },
+  { source: "FB", tier: "hot", x: 30, y: 24, r: 11 },
+  { source: "OLX", tier: "hot", x: 66, y: 10, r: -5 },
+  { source: "WA", tier: "warm", x: 40, y: 4, r: 9 },
+  { source: "OLX", tier: "warm", x: 14, y: 48, r: -12 },
+  { source: "ZM", tier: "warm", x: 60, y: 28, r: 4 },
+  { source: "WA", tier: "warm", x: 2, y: 30, r: 13 },
+  { source: "FB", tier: "warm", x: 34, y: 56, r: -7 },
+  { source: "OLX", tier: "cold", x: 22, y: 12, r: -14 },
+  { source: "WA", tier: "cold", x: 68, y: 58, r: 8 },
+  { source: "ZM", tier: "cold", x: 46, y: 18, r: -4 },
+  { source: "FB", tier: "cold", x: 18, y: 36, r: 10 },
+  { source: "WA", tier: "cold", x: 50, y: 32, r: -10 },
+  { source: "OLX", tier: "cold", x: 70, y: 40, r: 12 },
+  { source: "WA", tier: "hot", x: 44, y: 50, r: -9, duplicateOf: 1 },
+  { source: "FB", tier: "warm", x: 26, y: 30, r: 7, duplicateOf: 6 },
+  { source: "OLX", tier: "cold", x: 62, y: 16, r: -13, duplicateOf: 11 },
 ];
 
-const CELLS: readonly Cell[] = SCATTER.slice(0, ROW_COUNT * COLUMN_COUNT).map(
-  (offset, index) => ({
-    ...offset,
-    delay: (index % COLUMN_COUNT) * COLUMN_DELAY_S,
-  }),
-);
+const getDelay = (lead: Lead): number => {
+  const center = lead.x + CARD_WIDTH / 2;
+  return (center / STAGE_WIDTH) * SWEEP_S;
+};
+
+const placeLeads = (): readonly Card[] => {
+  const rows: Record<Tier, number> = { hot: 0, warm: 0, cold: 0 };
+  const cards: Card[] = [];
+
+  for (const lead of LEADS) {
+    const delay = getDelay(lead);
+
+    if (lead.duplicateOf !== undefined) {
+      const original = cards[lead.duplicateOf];
+      if (!original) continue;
+      cards.push({ ...lead, sx: original.sx, sy: original.sy, delay });
+      continue;
+    }
+
+    cards.push({
+      ...lead,
+      sx: COLUMN[lead.tier] * COLUMN_PITCH,
+      sy: HEADER_HEIGHT + rows[lead.tier] * ROW_PITCH,
+      delay,
+    });
+    rows[lead.tier] += 1;
+  }
+
+  return cards;
+};
+
+const countByTier = (tier: Tier): number =>
+  LEADS.filter((lead) => lead.tier === tier && lead.duplicateOf === undefined)
+    .length;
+
+const CARDS = placeLeads();
+const DUPLICATE_TOTAL = LEADS.filter(
+  (lead) => lead.duplicateOf !== undefined,
+).length;
+const LEAD_TOTAL = LEADS.length - DUPLICATE_TOTAL;
+
+const SECTION_STYLE = [
+  `--glow:${GLOW_RGB}`,
+  `--grid:${GRID_PX}px`,
+  "--mx:50%",
+  "--my:50%",
+].join(";");
+
+const STAGE_STYLE = [
+  `--duration:${DURATION_S}s`,
+  `--card-w:${CARD_WIDTH}cqw`,
+  `--card-h:${CARD_HEIGHT}cqw`,
+  `aspect-ratio:${STAGE_WIDTH}/${STAGE_HEIGHT}`,
+].join(";");
 ---
 
-<section class="border-t border-rule bg-page py-64 sm:py-48">
+<section
+  class="problem relative isolate overflow-hidden border-t border-rule bg-page py-40 md:py-64"
+  style={SECTION_STYLE}
+  data-section
+>
+  <div class="panel__ambient" aria-hidden="true"></div>
+  <div class="panel__grid" aria-hidden="true"></div>
+  <div class="panel__shine" aria-hidden="true"></div>
+
   <Container>
-    <div class="grid grid-cols-1 items-start gap-8 md:grid-cols-[1fr_2fr] md:gap-16">
+    <div class="grid grid-cols-1 items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
       <div>
         <SectionHeading>The problem no one talks about</SectionHeading>
-      </div>
-      <div>
-        <Prose size="lg">
+        <Prose size="lg" class="mt-8">
           You spent money on Zameen ads, OLX listings, Facebook campaigns. The
           leads came in. Someone replied once. Then they disappeared into a
           WhatsApp chat nobody opens anymore.
@@ -62,76 +146,416 @@ const CELLS: readonly Cell[] = SCATTER.slice(0, ROW_COUNT * COLUMN_COUNT).map(
           That is not a lead problem. That is a data problem. And it is fixable.
         </Prose>
       </div>
-    </div>
 
-    <div
-      class="mt-24 flex h-72 items-center justify-center overflow-hidden"
-      aria-hidden="true"
-    >
-      <div class="relative grid w-fit grid-cols-[3rem_6rem_10rem] gap-x-4 gap-y-5">
-        <div class="scan absolute -inset-y-6 left-0 w-px bg-lavender shadow-[0_0_16px_2px] shadow-lavender/60"></div>
-        {CELLS.map((cell) => (
-          <div
-            class="cell h-2.5 rounded-sm bg-lavender"
-            style={`--x:${cell.x}px;--y:${cell.y}px;--r:${cell.r}deg;animation-delay:${cell.delay}s`}
-          />
-        ))}
+      <div
+        class="panel relative isolate overflow-hidden rounded-3xl border border-rule bg-page/40 p-6 md:px-10 md:py-16"
+        aria-hidden="true"
+      >
+        <div class="relative">
+          <div class="stage relative w-full" style={STAGE_STYLE}>
+            <div class="scan absolute -inset-y-3 left-0 w-px bg-lavender shadow-[0_0_16px_2px] shadow-lavender/60">
+              <div class="absolute inset-y-0 right-full w-[14cqw] bg-gradient-to-l from-lavender/15 to-transparent"></div>
+            </div>
+
+            {TIERS.map((tier) => (
+              <div
+                class="header"
+                style={`left:${COLUMN[tier] * COLUMN_PITCH}cqw`}
+              >
+                <span class:list={["lead__dot", TIER_DOT[tier]]}></span>
+                <span class="header__label">{TIER_LABEL[tier]}</span>
+                <span class="header__count">{countByTier(tier)}</span>
+              </div>
+            ))}
+
+            {CARDS.map((card) => (
+              <div
+                class:list={[
+                  "lead",
+                  { "lead--dup": card.duplicateOf !== undefined },
+                ]}
+                style={`--x:${card.x};--y:${card.y};--r:${card.r}deg;--sx:${card.sx};--sy:${card.sy};--delay:${card.delay}s`}
+              >
+                <div class="lead__body flex h-full items-center rounded-md border border-rule bg-page">
+                  <span class:list={["lead__dot", TIER_DOT[card.tier]]}></span>
+                  <span class="lead__lines">
+                    <span class="lead__line"></span>
+                    <span class="lead__line lead__line--short"></span>
+                  </span>
+                  <span class="lead__tag">{card.source}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="relative mt-8 h-4">
+            <p class="caption caption--before">
+              {LEADS.length} entries · unsorted · duplicates mixed in
+            </p>
+            <p class="caption caption--after">
+              {LEAD_TOTAL} leads · {DUPLICATE_TOTAL} duplicates merged ·
+              prioritized
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </Container>
 </section>
 
+<script>
+  const initPanelGlow = (): void => {
+    const section = document.querySelector<HTMLElement>("[data-section]");
+    if (!section) return;
+
+    section.addEventListener("pointermove", (event: PointerEvent): void => {
+      const box = section.getBoundingClientRect();
+      section.style.setProperty("--mx", `${event.clientX - box.left}px`);
+      section.style.setProperty("--my", `${event.clientY - box.top}px`);
+    });
+  };
+
+  initPanelGlow();
+</script>
+
 <style>
-  .cell {
-    animation: organize 8s ease-in-out infinite;
+  .panel {
+    box-shadow:
+      0 40px 120px -40px rgb(var(--glow) / 0.18),
+      inset 0 1px 0 rgb(255 255 255 / 0.05);
+    transition:
+      box-shadow 0.5s ease,
+      border-color 0.5s ease;
+  }
+
+  .panel:hover {
+    border-color: rgb(var(--glow) / 0.28);
+    box-shadow:
+      0 50px 140px -30px rgb(var(--glow) / 0.3),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+
+  .panel__ambient {
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 60%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      closest-side,
+      rgb(var(--glow) / 0.14),
+      transparent
+    );
+    animation: ambient 14s ease-in-out infinite alternate;
+  }
+
+  .panel__grid,
+  .panel__shine {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-size: var(--grid) var(--grid);
+  }
+
+  .panel__grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    mask-image: radial-gradient(ellipse at center, black 35%, transparent 100%);
+  }
+
+  .panel__shine {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background-image:
+      linear-gradient(to right, rgb(var(--glow) / 0.4) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--glow) / 0.4) 1px, transparent 1px);
+    mask-image: radial-gradient(
+      circle 20rem at var(--mx) var(--my),
+      black,
+      transparent
+    );
+  }
+
+  .problem:hover .panel__shine {
+    opacity: 1;
+  }
+
+  .stage {
+    container-type: inline-size;
+  }
+
+  .lead {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--card-w);
+    height: var(--card-h);
+    transform: translate(calc(var(--x) * 1cqw), calc(var(--y) * 1cqw))
+      rotate(var(--r)) scale(1);
+    opacity: 0.5;
+    filter: grayscale(1);
+    animation: sort var(--duration) ease-in-out var(--delay) infinite;
+  }
+
+  .lead--dup {
+    animation-name: merge;
+  }
+
+  .lead__body {
+    gap: 1.6cqw;
+    padding: 0 1.8cqw;
+    box-shadow: 0 1cqw 3cqw -1cqw rgb(0 0 0 / 0.6);
+    animation: jitter var(--duration) ease-in-out var(--delay) infinite;
+  }
+
+  .lead__dot {
+    width: 2.4cqw;
+    height: 2.4cqw;
+    flex-shrink: 0;
+    border-radius: 9999px;
+  }
+
+  .lead__lines {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.9cqw;
+  }
+
+  .lead__line {
+    height: 1.1cqw;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.22);
+  }
+
+  .lead__line--short {
+    width: 60%;
+    background: rgb(255 255 255 / 0.12);
+  }
+
+  .lead__tag {
+    font-size: max(8px, 2.2cqw);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: rgb(255 255 255 / 0.45);
+  }
+
+  .header {
+    position: absolute;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 1.2cqw;
+    width: var(--card-w);
+    height: 5cqw;
+    opacity: 0;
+    animation: reveal var(--duration) ease-in-out infinite;
+  }
+
+  .header__label {
+    font-size: max(8px, 2.4cqw);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.7);
+  }
+
+  .header__count {
+    font-size: max(8px, 2.2cqw);
+    color: rgb(255 255 255 / 0.35);
   }
 
   .scan {
-    animation: sweep 8s linear infinite;
+    opacity: 0;
+    animation: sweep var(--duration) linear infinite;
   }
 
-  @keyframes organize {
+  .caption {
+    position: absolute;
+    inset: 0;
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.4);
+  }
+
+  .caption--before {
+    animation: caption-before var(--duration) ease-in-out infinite;
+  }
+
+  .caption--after {
+    opacity: 0;
+    animation: caption-after var(--duration) ease-in-out infinite;
+  }
+
+  @keyframes ambient {
+    from {
+      transform: translate(0, 0);
+    }
+    to {
+      transform: translate(-12%, 18%);
+    }
+  }
+
+  @keyframes sort {
+    0%,
+    22%,
+    96%,
+    100% {
+      transform: translate(calc(var(--x) * 1cqw), calc(var(--y) * 1cqw))
+        rotate(var(--r)) scale(1);
+      opacity: 0.5;
+      filter: grayscale(1);
+    }
+    32% {
+      transform: translate(calc(var(--sx) * 1cqw), calc(var(--sy) * 1cqw))
+        rotate(0deg) scale(1.05);
+      opacity: 1;
+      filter: none;
+    }
+    36%,
+    86% {
+      transform: translate(calc(var(--sx) * 1cqw), calc(var(--sy) * 1cqw))
+        rotate(0deg) scale(1);
+      opacity: 1;
+      filter: none;
+    }
+  }
+
+  @keyframes merge {
+    0%,
+    22%,
+    96%,
+    100% {
+      transform: translate(calc(var(--x) * 1cqw), calc(var(--y) * 1cqw))
+        rotate(var(--r)) scale(1);
+      opacity: 0.5;
+      filter: grayscale(1);
+    }
+    32% {
+      transform: translate(calc(var(--sx) * 1cqw), calc(var(--sy) * 1cqw))
+        rotate(0deg) scale(0.9);
+      opacity: 0.7;
+      filter: none;
+    }
+    38%,
+    88% {
+      transform: translate(calc(var(--sx) * 1cqw), calc(var(--sy) * 1cqw))
+        rotate(0deg) scale(0.6);
+      opacity: 0;
+      filter: none;
+    }
+  }
+
+  @keyframes jitter {
     0%,
     20%,
     100% {
-      transform: translate(var(--x), var(--y)) rotate(var(--r));
-      opacity: 0.3;
-      filter: grayscale(1);
+      translate: 0 0;
     }
-    45%,
-    85% {
-      transform: none;
-      opacity: 1;
-      filter: grayscale(0);
+    4% {
+      translate: 0.6cqw -0.4cqw;
+    }
+    8% {
+      translate: -0.5cqw 0.5cqw;
+    }
+    12% {
+      translate: 0.4cqw 0.3cqw;
+    }
+    16% {
+      translate: -0.4cqw -0.3cqw;
     }
   }
 
   @keyframes sweep {
     0%,
-    20% {
-      left: 0;
+    19% {
+      transform: translateX(0);
       opacity: 0;
     }
-    22% {
+    20% {
+      transform: translateX(0);
       opacity: 1;
     }
     45% {
-      left: 100%;
+      transform: translateX(100cqw);
       opacity: 1;
     }
-    48%,
+    47%,
     100% {
-      left: 100%;
+      transform: translateX(100cqw);
       opacity: 0;
     }
   }
 
+  @keyframes reveal {
+    0%,
+    34%,
+    92%,
+    100% {
+      opacity: 0;
+    }
+    40%,
+    84% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes caption-before {
+    0%,
+    30%,
+    98%,
+    100% {
+      opacity: 1;
+    }
+    36%,
+    92% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes caption-after {
+    0%,
+    40%,
+    92%,
+    100% {
+      opacity: 0;
+    }
+    46%,
+    84% {
+      opacity: 1;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .cell {
+    .lead,
+    .lead__body,
+    .header,
+    .caption,
+    .panel__ambient {
       animation: none;
     }
-    .scan {
+
+    .lead {
+      transform: translate(calc(var(--sx) * 1cqw), calc(var(--sy) * 1cqw));
+      opacity: 1;
+      filter: none;
+    }
+
+    .lead--dup,
+    .scan,
+    .caption--before {
       display: none;
+    }
+
+    .header,
+    .caption--after {
+      opacity: 1;
     }
   }
 </style>

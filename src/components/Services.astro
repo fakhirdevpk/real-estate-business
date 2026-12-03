@@ -1,22 +1,755 @@
 ---
-import Container from './Container.astro';
-import SectionHeading from './SectionHeading.astro';
-import Prose from './Prose.astro';
-import { SERVICES } from '../config/content';
+import Container from "./Container.astro";
+import Reveal from "./Reveal.astro";
+
+interface Point {
+  readonly x: number;
+  readonly y: number;
+}
+
+interface Quarter {
+  readonly label: string;
+  readonly x: number;
+}
+
+interface Bar {
+  readonly label: string;
+  readonly multiple: number;
+  readonly accent: boolean;
+}
+
+interface Cut {
+  readonly y: number;
+  readonly h: number;
+}
+
+const LOOP_S = 7;
+const DOT_STAGGER_S = 0.2;
+const BAR_STAGGER_S = 0.3;
+const BAR_UNIT_REM = 3.5;
+
+const CHART_WIDTH = 400;
+const CHART_HEIGHT = 210;
+const CHART_BASELINE = 176;
+const CHART_LABEL_Y = 200;
+
+const CHART_POINTS: readonly Point[] = [
+  { x: 0, y: 170 },
+  { x: 95, y: 156 },
+  { x: 190, y: 110 },
+  { x: 285, y: 64 },
+  { x: 380, y: 30 },
+];
+
+const GRID_LINES: readonly number[] = [44, 88, 132, CHART_BASELINE];
+
+const QUARTERS: readonly Quarter[] = [
+  { label: "Q1", x: 10 },
+  { label: "Q2", x: 105 },
+  { label: "Q3", x: 200 },
+  { label: "Q4", x: 295 },
+];
+
+const BARS: readonly Bar[] = [
+  { label: "New ad spend", multiple: 1, accent: false },
+  { label: "Recovered leads", multiple: 3, accent: true },
+];
+
+const SUN_CUTS: readonly Cut[] = [
+  { y: 96, h: 2 },
+  { y: 116, h: 3 },
+  { y: 134, h: 5 },
+  { y: 150, h: 7 },
+  { y: 165, h: 9 },
+  { y: 179, h: 11 },
+  { y: 192, h: 8 },
+];
+
+const buildLine = (points: readonly Point[]): string => {
+  const [first, ...rest] = points;
+  if (!first) return "";
+
+  let path = `M${first.x} ${first.y}`;
+  let previous = first;
+
+  for (const point of rest) {
+    const middle = (previous.x + point.x) / 2;
+    path += ` C${middle} ${previous.y} ${middle} ${point.y} ${point.x} ${point.y}`;
+    previous = point;
+  }
+
+  return path;
+};
+
+const buildArea = (points: readonly Point[]): string => {
+  const first = points[0];
+  const last = points[points.length - 1];
+  if (!first || !last) return "";
+
+  return `${buildLine(points)} L${last.x} ${CHART_BASELINE} L${first.x} ${CHART_BASELINE} Z`;
+};
+
+const CHART_LINE = buildLine(CHART_POINTS);
+const CHART_AREA = buildArea(CHART_POINTS);
+const CHART_DOTS = CHART_POINTS.slice(1);
+
+const SECTION_STYLE = [
+  "--cream:#e8e4da",
+  "--tan:#c09f7e",
+  `--loop:${LOOP_S}s`,
+  `--unit:${BAR_UNIT_REM}rem`,
+].join(";");
 ---
 
-<section id="services" class="border-t border-rule bg-linear-to-b from-section-alt to-section-mid py-24 sm:py-48">
-  <Container>
-    <div class="mb-12">
-      <SectionHeading>What we do</SectionHeading>
+<section
+  class="cost relative isolate overflow-hidden bg-black py-32 md:py-48"
+  style={SECTION_STYLE}
+>
+  <div class="synth" aria-hidden="true">
+    <svg class="synth__sun" viewBox="0 0 400 200">
+      <defs>
+        <linearGradient id="cost-sun-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff"></stop>
+          <stop offset="1" stop-color="#777"></stop>
+        </linearGradient>
+        <mask id="cost-sun-cut">
+          <rect width="400" height="200" fill="#fff"></rect>
+          {SUN_CUTS.map((cut) => (
+            <rect y={cut.y} width="400" height={cut.h} fill="#000"></rect>
+          ))}
+        </mask>
+      </defs>
+      <circle
+        cx="200"
+        cy="200"
+        r="200"
+        fill="url(#cost-sun-fill)"
+        mask="url(#cost-sun-cut)"
+      ></circle>
+    </svg>
+    <div class="synth__floor">
+      <div class="synth__plane"></div>
     </div>
-    {
-      SERVICES.map((service) => (
-        <div class="grid grid-cols-1 gap-2 border-t border-rule py-7.5 last:border-b md:grid-cols-[1fr_2fr] md:gap-8">
-          <p class="text-body font-semibold text-ink">{service.title}</p>
-          <Prose measure="none">{service.text}</Prose>
-        </div>
-      ))
-    }
+  </div>
+
+  <Container>
+    <Reveal>
+      <p class="mb-10 text-xs font-bold tracking-[0.2em] text-white uppercase">
+        What unclean data costs you
+      </p>
+    </Reveal>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <Reveal>
+        <!-- Card 1: Success -->
+        <article class="stat-card group relative flex min-h-[26rem] flex-col overflow-hidden rounded-3xl border border-white/10 bg-transparent transition duration-300 hover:-translate-y-0.5 hover:border-white/25">
+          <header class="px-7 pt-7">
+            <p class="uppercase mt-3 max-w-[17rem] text-[0.95rem] leading-snug text-white/45">
+              LOSS
+            </p>
+            <h3 class="font-serif text-5xl leading-none text-white">60%</h3>
+            <p class="mt-3 max-w-[17rem] text-[0.95rem] leading-snug text-white/45 mt-2">
+              of real estate leads never get a second follow-up
+            </p>
+          </header>
+
+          <div class="relative flex flex-1 items-center justify-center px-7 py-6">
+            <svg
+              class="chart"
+              viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient
+                  id="cost-chart-fill"
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="1"
+                >
+                  <stop
+                    offset="0"
+                    stop-color="#e8e4da"
+                    stop-opacity="0.35"
+                  ></stop>
+                  <stop offset="1" stop-color="#e8e4da" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+
+              {GRID_LINES.map((y) => (
+                <line
+                  class="chart__grid"
+                  x1="0"
+                  x2={CHART_WIDTH}
+                  y1={y}
+                  y2={y}
+                ></line>
+              ))}
+
+              <path
+                class="chart__area"
+                d={CHART_AREA}
+                fill="url(#cost-chart-fill)"
+              ></path>
+              <path class="chart__line" d={CHART_LINE} pathLength="1"></path>
+
+              {CHART_DOTS.map((point, index) => (
+                <g
+                  class:list={[
+                    "chart__dot",
+                    { "chart__dot--end": index === CHART_DOTS.length - 1 },
+                  ]}
+                  style={`animation-delay:${index * DOT_STAGGER_S}s`}
+                >
+                  {index === CHART_DOTS.length - 1 && (
+                    <circle
+                      class="chart__ring"
+                      cx={point.x}
+                      cy={point.y}
+                      r="7"
+                    ></circle>
+                  )}
+                  <circle
+                    class="chart__point"
+                    cx={point.x}
+                    cy={point.y}
+                    r="5"
+                  ></circle>
+                </g>
+              ))}
+
+              {QUARTERS.map((quarter) => (
+                <text class="chart__label" x={quarter.x} y={CHART_LABEL_Y}>
+                  {quarter.label}
+                </text>
+              ))}
+            </svg>
+          </div>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <!-- Card 2: Revenue -->
+        <article class="stat-card group relative flex min-h-[26rem] flex-col overflow-hidden rounded-3xl border border-white/10 bg-transparent transition duration-300 hover:-translate-y-0.5 hover:border-white/25">
+          <header class="px-7 pt-7">
+            <p class="mt-3 uppercase max-w-[17rem] text-[0.95rem] leading-snug text-white/45">
+              Recovered
+            </p>
+            <h3 class="font-serif text-5xl leading-none text-white">
+              3× Leads
+            </h3>
+            <p class="mt-3 max-w-[17rem] text-[0.95rem] leading-snug text-white/45">
+              more revenue from recovered leads vs new ad spend
+            </p>
+          </header>
+
+          <div class="relative flex flex-1 items-center justify-center px-7 py-6">
+            <div class="bars">
+              {BARS.map((bar, index) => (
+                <div
+                  class="bars__column"
+                  style={`--m:${bar.multiple};--delay:${index * BAR_STAGGER_S}s`}
+                >
+                  <span class="bars__value">{bar.multiple}×</span>
+                  <span
+                    class:list={[
+                      "bars__bar",
+                      { "bars__bar--accent": bar.accent },
+                    ]}
+                  ></span>
+                  <span class="bars__label">{bar.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <!-- Card 3: Speed -->
+        <article class="stat-card group relative flex min-h-[26rem] flex-col overflow-hidden rounded-3xl border border-white/10 bg-transparent transition duration-300 hover:-translate-y-0.5 hover:border-white/25">
+          <header class="px-7 pt-7">
+            <p class="uppercase mt-3 max-w-[17rem] text-[0.95rem] leading-snug text-white/45">
+              response
+            </p>
+            <h3 class="font-serif text-5xl leading-none text-white">1 Day</h3>
+            <p class="mt-3 max-w-[17rem] text-[0.95rem] leading-snug text-white/45">
+              turnaround on full lead list cleanup
+            </p>
+          </header>
+
+          <div class="relative flex flex-1 items-center justify-center px-7 py-6">
+            <svg class="arrow" viewBox="0 0 300 160" aria-hidden="true">
+              <defs>
+                <clipPath id="cost-arrow-clip">
+                  <path d="M50 55 H190 V20 L280 80 L190 140 V105 H50 Z"></path>
+                </clipPath>
+              </defs>
+              <line class="arrow__speed" x1="0" y1="60" x2="36" y2="60"></line>
+              <line
+                class="arrow__speed arrow__speed--late"
+                x1="0"
+                y1="80"
+                x2="36"
+                y2="80"
+              ></line>
+              <line
+                class="arrow__speed"
+                x1="0"
+                y1="100"
+                x2="36"
+                y2="100"
+              ></line>
+              <path
+                class="arrow__body"
+                d="M50 55 H190 V20 L280 80 L190 140 V105 H50 Z"
+              ></path>
+              <g clip-path="url(#cost-arrow-clip)">
+                <rect
+                  class="arrow__band"
+                  x="50"
+                  y="0"
+                  width="46"
+                  height="160"
+                ></rect>
+              </g>
+            </svg>
+          </div>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <!-- Card 4: Ease -->
+        <article class="stat-card group relative flex min-h-[26rem] flex-col overflow-hidden rounded-3xl border border-white/10 bg-transparent transition duration-300 hover:-translate-y-0.5 hover:border-white/25">
+          <header class="px-7 pt-7">
+            <p class="uppercase mt-3 max-w-[17rem] text-[0.95rem] leading-snug text-white/45">
+              efficent
+            </p>
+            <h3 class="font-serif text-5xl leading-none text-white">
+              No time wasting
+            </h3>
+            <p class="mt-3 max-w-[17rem] text-[0.95rem] leading-snug text-white/45">
+              We respect your time by delivering fast without asking for
+              instructions.
+            </p>
+          </header>
+
+          <div class="relative flex flex-1 items-center justify-center px-7 py-6">
+            <svg class="clock" viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="clock__ring" cx="100" cy="100" r="88"></circle>
+              <line
+                class="clock__tick"
+                x1="100"
+                y1="20"
+                x2="100"
+                y2="30"
+              ></line>
+              <line
+                class="clock__tick"
+                x1="180"
+                y1="100"
+                x2="170"
+                y2="100"
+              ></line>
+              <line
+                class="clock__tick"
+                x1="100"
+                y1="180"
+                x2="100"
+                y2="170"
+              ></line>
+              <line
+                class="clock__tick"
+                x1="20"
+                y1="100"
+                x2="30"
+                y2="100"
+              ></line>
+              <line
+                class="clock__hand clock__hand--hour"
+                x1="100"
+                y1="100"
+                x2="100"
+                y2="64"
+              ></line>
+              <line
+                class="clock__hand clock__hand--minute"
+                x1="100"
+                y1="100"
+                x2="100"
+                y2="40"
+              ></line>
+              <circle class="clock__center" cx="100" cy="100" r="5"></circle>
+            </svg>
+          </div>
+        </article>
+      </Reveal>
+    </div>
   </Container>
 </section>
+
+<style>
+  .synth {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.08;
+  }
+
+  .synth__sun {
+    position: absolute;
+    bottom: 45%;
+    left: 50%;
+    width: min(44rem, 90vw);
+    transform: translateX(-50%);
+  }
+
+  .synth__floor {
+    position: absolute;
+    inset: 55% 0 0;
+    overflow: hidden;
+    border-top: 1px solid #fff;
+    perspective: 40rem;
+    perspective-origin: 50% 0;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+  }
+
+  .synth__plane {
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    transform-origin: 50% 0;
+    transform: rotateX(70deg);
+    background-image:
+      linear-gradient(#fff 1px, transparent 1px),
+      linear-gradient(90deg, #fff 1px, transparent 1px);
+    background-size: 4rem 4rem;
+    animation: floor 2s linear infinite;
+  }
+
+  .stat-card__hatch {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 4rem;
+    height: 4rem;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.22) 0 1px,
+      transparent 1px 7px
+    );
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+
+  .chart {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .chart__grid {
+    stroke: rgb(255 255 255 / 0.1);
+    stroke-width: 1;
+  }
+
+  .chart__label {
+    font-size: 11px;
+    fill: rgb(255 255 255 / 0.3);
+  }
+
+  .chart__line {
+    fill: none;
+    stroke: var(--cream);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw var(--loop) ease-out infinite;
+  }
+
+  .chart__area {
+    opacity: 0;
+    animation: area var(--loop) ease-out infinite;
+  }
+
+  .chart__dot {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dot var(--loop) ease-out infinite;
+  }
+
+  .chart__point {
+    fill: var(--cream);
+  }
+
+  .chart__dot--end .chart__point {
+    fill: var(--tan);
+  }
+
+  .chart__ring {
+    fill: none;
+    stroke: var(--tan);
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ping 2s ease-out infinite;
+  }
+
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2.5rem;
+  }
+
+  .bars__column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .bars__value {
+    font-family: ui-serif, Georgia, serif;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #fff;
+  }
+
+  .bars__bar {
+    width: 5rem;
+    height: calc(var(--m) * var(--unit));
+    border-radius: 0.9rem;
+    background: linear-gradient(
+      to bottom,
+      var(--cream),
+      rgb(232 228 218 / 0.45)
+    );
+    transform-origin: bottom;
+    transform: scaleY(0);
+    animation: grow var(--loop) cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay)
+      infinite;
+  }
+
+  .bars__bar--accent {
+    background: linear-gradient(to bottom, var(--tan), rgb(192 159 126 / 0.5));
+  }
+
+  .bars__label {
+    font-size: 0.75rem;
+    color: rgb(255 255 255 / 0.4);
+  }
+
+  .arrow {
+    width: 100%;
+    max-width: 22rem;
+    height: auto;
+  }
+
+  .arrow__body {
+    fill: rgb(232 228 218 / 0.88);
+  }
+
+  .arrow__band {
+    fill: var(--tan);
+    animation: slide var(--loop) ease-in-out infinite;
+  }
+
+  .arrow__speed {
+    stroke: rgb(255 255 255 / 0.3);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 14 10;
+    animation: streak 0.8s linear infinite;
+  }
+
+  .arrow__speed--late {
+    animation-delay: -0.4s;
+  }
+
+  .clock {
+    width: 100%;
+    max-width: 14rem;
+    height: auto;
+  }
+
+  .clock__ring {
+    fill: none;
+    stroke: rgb(232 228 218 / 0.75);
+    stroke-width: 3;
+    stroke-dasharray: 6 8;
+    transform-origin: 100px 100px;
+    animation: spin 40s linear infinite;
+  }
+
+  .clock__tick {
+    stroke: rgb(255 255 255 / 0.4);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .clock__hand {
+    stroke: var(--cream);
+    stroke-width: 4;
+    stroke-linecap: round;
+    transform-origin: 100px 100px;
+  }
+
+  .clock__hand--minute {
+    animation: spin 6s linear infinite;
+  }
+
+  .clock__hand--hour {
+    animation: spin 72s linear infinite;
+  }
+
+  .clock__center {
+    fill: var(--tan);
+  }
+
+  @keyframes floor {
+    to {
+      background-position-y: 4rem;
+    }
+  }
+
+  @keyframes draw {
+    0% {
+      stroke-dashoffset: 1;
+      opacity: 1;
+    }
+    35%,
+    88% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    94%,
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+
+  @keyframes area {
+    0%,
+    8% {
+      opacity: 0;
+    }
+    38%,
+    88% {
+      opacity: 1;
+    }
+    94%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes dot {
+    0%,
+    30% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    36%,
+    88% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    92%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes ping {
+    from {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.6);
+    }
+  }
+
+  @keyframes grow {
+    0%,
+    5% {
+      transform: scaleY(0);
+    }
+    30%,
+    85% {
+      transform: scaleY(1);
+    }
+    95%,
+    100% {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes slide {
+    0%,
+    10% {
+      transform: translateX(0);
+    }
+    60%,
+    100% {
+      transform: translateX(194px);
+    }
+  }
+
+  @keyframes streak {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .synth__plane,
+    .chart__line,
+    .chart__area,
+    .chart__dot,
+    .chart__ring,
+    .bars__bar,
+    .arrow__band,
+    .arrow__speed,
+    .clock__ring,
+    .clock__hand {
+      animation: none;
+    }
+
+    .chart__line {
+      stroke-dashoffset: 0;
+    }
+
+    .chart__area,
+    .chart__dot {
+      opacity: 1;
+    }
+
+    .bars__bar {
+      transform: none;
+    }
+
+    .clock__hand--minute {
+      transform: rotate(120deg);
+    }
+
+    .clock__hand--hour {
+      transform: rotate(40deg);
+    }
+  }
+</style>

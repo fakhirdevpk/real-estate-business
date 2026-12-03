@@ -4,6 +4,7 @@ import SectionHeading from "./SectionHeading.astro";
 import Prose from "./Prose.astro";
 import ContactForm from "./ContactForm.svelte";
 import { PRICING } from "../config/content";
+import Reveal from "./Reveal.astro";
 ---
 
 <section
@@ -12,9 +13,9 @@ import { PRICING } from "../config/content";
 >
   <Container class="relative z-1">
     <div class="flex flex-col gap-10 md:flex-row md:items-start md:gap-16">
-      <div class="w-full md:w-5/12 md:shrink-0">
-        <SectionHeading>Start with your data</SectionHeading>
-        <Prose class="mt-4">
+      <div class="w-full lg:w-5/12 md:shrink-0">
+        <SectionHeading class="text-md">Start with your data</SectionHeading>
+        <Prose class="mt-4 text-sm">
           Tell us what you have and we will tell you what we can do with it.
         </Prose>
 
@@ -22,17 +23,19 @@ import { PRICING } from "../config/content";
           <h3 class="font-display text-2xl font-semibold text-ink">Pricing</h3>
           <div class="mt-6">
             {PRICING.map((row) => (
-              <div class="grid grid-cols-2 items-center border-t border-rule py-5 last:border-b">
-                <span class="text-body text-ink-muted">{row.range}</span>
-                <span
-                  class:list={[
-                    "text-right text-body font-semibold",
-                    row.highlight ? "text-bronze" : "text-ink",
-                  ]}
-                >
-                  {row.price}
-                </span>
-              </div>
+              <Reveal>
+                <div class="grid grid-cols-2 items-center border-t border-rule py-5 last:border-b">
+                  <span class="text-body text-ink-muted">{row.range}</span>
+                  <span
+                    class:list={[
+                      "text-right text-body font-semibold",
+                      row.highlight ? "text-bronze" : "text-ink",
+                    ]}
+                  >
+                    {row.price}
+                  </span>
+                </div>
+              </Reveal>
             ))}
           </div>
           <p class="mt-5 text-small text-ink-muted">
@@ -43,7 +46,9 @@ import { PRICING } from "../config/content";
       </div>
 
       <div class="w-full min-w-0 md:flex-1">
-        <ContactForm client:load />
+        <Reveal>
+          <ContactForm client:load />
+        </Reveal>
       </div>
     </div>
   </Container>
