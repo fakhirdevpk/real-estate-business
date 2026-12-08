@@ -16,7 +16,7 @@ const LINK_IDLE = "text-ink-muted hover:text-ink";
 ---
 
   <!-- navigation bar -->
-   <nav class="w-fit z-99 top-7 flex flex-row justify-center align-middle items-center sticky mx-auto">
+   <nav class="w-fit z-50 top-7 flex flex-row justify-center align-middle items-center sticky mx-auto">
     <div class="gap-12 absolute top-0 w-fit rounded-xl px-6 h-18 flex flex-row justify-between align-middle items-center bg-neutral-800/90 backdrop-blur-lg shadow-[0_4px_24px_rgba(0,0,0,0.35)] shrink-0">
       <!-- leftside -->
       <div class="flex gap-6">
@@ -50,7 +50,7 @@ const LINK_IDLE = "text-ink-muted hover:text-ink";
 
       <div>
         <div class="flex items-center ms-24 gap-2 shrink-0">
-          <label class="hidden items-center gap-2 rounded-md bg-white/8 px-6 py-3 text-small text-ink focus-within:bg-white/12 md:flex">
+          <label class="hidden items-center gap-2 rounded-md bg-white/8 px-6 py-4 text-small text-ink focus-within:bg-white/12 md:flex">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               class="size-4 shrink-0 text-ink-muted"
@@ -73,15 +73,18 @@ const LINK_IDLE = "text-ink-muted hover:text-ink";
 
           <a
             href="#services"
-            class="hidden sm:inline-block px-6 py-3 text-white text-sm font-semibold rounded hover:bg-teal-500 active:scale-95 hover:scale-[98%] transition-all duration-150"
+            class="hidden sm:inline-block px-6 py-4 text-white text-sm font-semibold rounded hover:bg-emerald-500 active:scale-95 hover:scale-[98%] transition-all duration-150"
           >
             Services
           </a>
           <a
             href="#contact"
-            class="hidden sm:inline-block px-6 py-3 bg-white text-black text-sm font-semibold rounded hover:bg-neutral-200 active:scale-95 hover:scale-[98%] transition-all duration-150"
+            class="hidden sm:inline-block py-4 bg-white text-black text-sm font-semibold rounded hover:bg-neutral-200 active:scale-95 hover:scale-[98%] transition-all duration-150"
           >
-            Hire Us
+          <div class="flex justify-center align-middle items-center px-5 gap-1">
+              <span>Hire</span>
+              <span>us</span>
+          </div>
           </a>
 
           <button class="sm:hidden p-2 text-ink-muted hover:text-ink transition-colors">
