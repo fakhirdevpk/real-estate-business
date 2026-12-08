@@ -23,7 +23,6 @@ import Reveal from "./Reveal.astro";
           <h3 class="font-display text-2xl font-semibold text-ink">Pricing</h3>
           <div class="mt-6">
             {PRICING.map((row) => (
-              <Reveal>
                 <div class="grid grid-cols-2 items-center border-t border-rule py-5 last:border-b">
                   <span class="text-body text-ink-muted">{row.range}</span>
                   <span
@@ -35,7 +34,6 @@ import Reveal from "./Reveal.astro";
                     {row.price}
                   </span>
                 </div>
-              </Reveal>
             ))}
           </div>
           <p class="mt-5 text-small text-ink-muted">
@@ -46,9 +44,7 @@ import Reveal from "./Reveal.astro";
       </div>
 
       <div class="w-full min-w-0 md:flex-1">
-        <Reveal>
           <ContactForm client:load />
-        </Reveal>
       </div>
     </div>
   </Container>
