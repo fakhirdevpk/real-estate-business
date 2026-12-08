@@ -216,7 +216,7 @@ const initialsOf = (name: string): string =>
                             aria-hidden={pass === 1 ? "true" : undefined}
                         >
                             {reverseItems.map(({ item, number }) => (
-                                <article class="testimonial-card group relative flex w-60 shrink-0 flex-col justify-between overflow-hidden rounded-xl border border-white/12 bg-[radial-gradient(circle,rgba(255,255,255,0.07)_1px,transparent_1px)] bg-[length:10px_10px] p-4 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-white/25 hover:shadow-[0_24px_60px_-24px_rgba(184,144,106,0.28)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-84 sm:p-5">
+                                <article class="testimonial-card group relative flex w-60 shrink-0 flex-col justify-between overflow-hidden rounded-xl border border-white/12 bg-[radial-gradient(circle,rgba(255,255,255,0.07)_1px,transparent_1px)] bg-[length:10px_10px] p-4 py-6 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-white/25 hover:shadow-[0_24px_60px_-24px_rgba(184,144,106,0.28)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-84 sm:p-5">
                                     <span
                                         class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/80 transition-colors duration-300 group-hover:bg-[#d9c9a8]"
                                         aria-hidden="true"
@@ -311,6 +311,15 @@ const initialsOf = (name: string): string =>
         </div>
     </div>
 </section>
+
+
+
+
+
+
+
+
+
 
 <style>
     .marquee-track {

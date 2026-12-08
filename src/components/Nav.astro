@@ -8,16 +8,18 @@ const NAV_LINKS = [
   { href: "#testimonies", label: "Testimonies" },
   { href: "#faq", label: "FAQ" },
 ];
+import { Menu } from "@lucide/astro";
+
 
 const LINK_BASE =
   "text-small px-3 py-2 font-semibold tracking-[0.025em] transition-colors duration-200";
-const LINK_ACTIVE = "text-white";
-const LINK_IDLE = "text-ink-muted hover:text-ink";
+const LINK_ACTIVE = "text-white opacity-full";
+const LINK_IDLE = "text-stone-400 font-medium opacity-70 hover:text-ink";
 ---
 
   <!-- navigation bar -->
    <nav class="w-fit z-50 top-7 flex flex-row justify-center align-middle items-center sticky mx-auto">
-    <div class="gap-12 absolute top-0 w-fit rounded-xl px-6 h-18 flex flex-row justify-between align-middle items-center bg-neutral-800/90 backdrop-blur-lg shadow-[0_4px_24px_rgba(0,0,0,0.35)] shrink-0">
+    <div class="gap-12 absolute top-0 w-fit rounded-xl px-6 h-18 flex flex-row justify-between align-middle items-center bg-neutral-800/70 backdrop-blur-lg shadow-[0_4px_24px_rgba(0,0,0,0.35)] shrink-0">
       <!-- leftside -->
       <div class="flex gap-6">
         <!-- mainbar -->
@@ -86,6 +88,90 @@ const LINK_IDLE = "text-ink-muted hover:text-ink";
               <span>us</span>
           </div>
           </a>
+
+            <div id="hamBtn" class="select cursor-pointer flex justify-center align-middle items-center py-3 px-3 rounded hover:bg-white/15 gap-1 ">
+                <span class="flex mx-auto w-fit">
+                  <Menu />
+                </span>
+                  <div class="absolute">
+                    <div id="hamBtnMenu" class="relative -left-10 top-40 flex justify-center align-midddle items-center inset-0 w-100 p-3 bg-neutral-700/80 border-neutral-500/90 rounded backdrop-blur-lg shadow-[0_4px_24px_rgba(0,0,0,0.35)]">
+                    <!-- dual menu -->
+                    <div class="flex flex-col justify-left align-middle items-left">
+                      <h4 class="text-lg m-6 ms-0 leading-0 uppercase font-sans">
+                        Something
+                      </h4>
+                      <div class="flex justify-between align-middle items-center gap-4">
+                 <!-- a -->
+                      <ul class="flex flex-col gap-1 gap-5 justify-center align-middle items-left">
+                        <li>
+                        <a href="#" class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize">Something
+                          <!-- icons -->
+                          <p class="serif text-sm">With friends like this?</p>
+                        </a>
+                        </li>
+                        <li>
+                        <a href="#" class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize">Something
+                          <!-- icons -->
+                          <p class="serif text-sm">With friends like this?</p>
+                        </a>
+                        </li>
+                        <li>
+                        <a href="#" class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize">Something
+                          <!-- icons -->
+                          <p class="serif text-sm">With friends like this?</p>
+                        </a>
+                        </li>
+                        <li>
+                        <a href="#" class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize">Something
+                          <!-- icons -->
+                          <p class="serif text-sm">With friends like this?</p>
+                        </a>
+                        </li>
+                        <li>
+                        <a href="#" class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize">Something
+                          <!-- icons -->
+                          <p class="serif text-sm">With friends like this?</p>
+                        </a>
+                        </li>
+                      </ul>
+                      <!-- b -->
+                      <ul class="flex flex-col gap-1 gap-5 justify-center align-middle items-left">
+                        <li>
+                        <a href="#" class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize">Something
+                          <!-- icons -->
+                          <p class="serif text-sm">With friends like this?</p>
+                        </a>
+                        </li>
+                        <li>
+                        <a href="#" class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize">Something
+                          <!-- icons -->
+                          <p class="serif text-sm">With friends like this?</p>
+                        </a>
+                        </li>
+                        <li>
+                        <a href="#" class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize">Something
+                          <!-- icons -->
+                          <p class="serif text-sm">With friends like this?</p>
+                        </a>
+                        </li>
+                        <li>
+                        <a href="#" class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize">Something
+                          <!-- icons -->
+                          <p class="serif text-sm">With friends like this?</p>
+                        </a>
+                        </li>
+                        <li>
+                        <a href="#" class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize">Something
+                          <!-- icons -->
+                          <p class="serif text-sm">With friends like this?</p>
+                        </a>
+                        </li>
+                      </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            </div>
 
           <button class="sm:hidden p-2 text-ink-muted hover:text-ink transition-colors">
             <svg

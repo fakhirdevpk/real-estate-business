@@ -10,6 +10,9 @@ import Services from "../components/Services.astro";
 import Pipeline from "../components/Pipeline.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
+
+// mini-components
+import CookieConsent from "../components/CookieConsent.astro";
 import Reveal from "../components/Reveal.astro";
 
 // data
@@ -30,7 +33,9 @@ const LINK_IDLE = "text-ink-muted hover:text-ink";
 ---
 
 <Layout>
+  <!-- <CookieConsent /> -->
   <Nav />
+  
   <Reveal>
     <Hero />
   </Reveal>
