@@ -1,0 +1,101 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MiniFooter from "../components/MiniFooter.astro";
+import { House } from "@lucide/astro";
+
+const { code } = Astro.params;
+const errors: Record<string, { name: string; info: string }> = {
+  "400": { name: "Bad Request", info: "The request couldn't be understood." },
+  "401": { name: "Unauthorized", info: "Sign in to access this page." },
+  "403": { name: "Forbidden", info: "This page isn't available to you." },
+  "405": {
+    name: "Method Not Allowed",
+    info: "That action isn't supported here.",
+  },
+  "408": {
+    name: "Request Timeout",
+    info: "The request took too long. Try again.",
+  },
+  "409": {
+    name: "Conflict",
+    info: "The request conflicted with existing data.",
+  },
+  "410": { name: "Gone", info: "This page has been permanently removed." },
+  "422": {
+    name: "Unprocessable Entity",
+    info: "The submitted data couldn't be processed.",
+  },
+  "429": {
+    name: "Too Many Requests",
+    info: "Too many requests. Wait a moment and try again.",
+  },
+  "500": {
+    name: "Internal Server Error",
+    info: "Something went wrong. Try again later.",
+  },
+  "502": {
+    name: "Bad Gateway",
+    info: "Received an invalid response from the server.",
+  },
+  "503": {
+    name: "Service Unavailable",
+    info: "The service is temporarily unavailable.",
+  },
+  "504": {
+    name: "Gateway Timeout",
+    info: "The server took too long to respond.",
+  },
+};
+const error = errors[code ?? ""] ?? {
+  name: "Unknown Error",
+  info: "Something went wrong.",
+};
+
+export function getStaticPaths() {
+  return [
+    "400",
+    "401",
+    "403",
+    "404",
+    "405",
+    "408",
+    "409",
+    "410",
+    "422",
+    "429",
+    "500",
+    "502",
+    "503",
+    "504",
+  ].map((code) => ({ params: { code } }));
+}
+---
+
+<Layout>
+  <main class="w-full h-screen flex justify-left items-center text-center">
+    <!-- error code -->
+    <div class="flex mx-auto flex-col gap-4 mb-5">
+      <h1 class="text-[9rem] text-center font-bold leading-32">{code}</h1>
+      <p class="text-center font-bold text-xs tracking-widest text-neutral-400">
+        {error.name}
+      </p>
+      <p class="text-base">{error.info}</p>
+      <ul class="flex justify-center mx-auto gap-2 mt-4">
+        <li>
+          <a
+            href="/"
+            class="relative flex w-fit mx-auto px-6 py-3 bg-white text-black text-base font-medium rounded gap-2 overflow-hidden transition-all duration-200 hover:scale-[99%] group"
+          >
+            <span class="absolute -inset-y-12 -inset-x-8 bg-orange-500 -translate-x-full -rotate-45 group-hover:translate-x-0 transition-transform duration-300 ease-in-out"></span>
+            <span class="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors duration-300">
+              <House class="size-4" />
+              Go Home
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <!-- footer -->
+    <MiniFooter />
+    </main>
+</Layout>

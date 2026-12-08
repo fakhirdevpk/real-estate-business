@@ -1,11 +1,34 @@
 ---
-// data
 import Layout from "../layouts/Layout.astro";
-import Nav from "../components/Nav.astro";
-import Reveal from "../components/Reveal.astro";
-
+import MiniFooter from "../components/MiniFooter.astro";
+import { House } from "@lucide/astro";
 ---
 
 <Layout>
-  <Nav />
+  <main class="w-full h-screen flex justify-left items-center text-center">
+    <!-- error code -->
+    <div class="flex mx-auto flex-col gap-4 mb-5">
+      <h1 class="text-[9rem] text-center font-bold leading-32">404</h1>
+      <p class="text-center font-bold text-xs tracking-widest text-neutral-400">
+        Resource not found
+      </p>
+      <p class="text-base">The page you're looking for is not found</p>
+      <ul class="flex justify-center mx-auto gap-2 mt-4">
+        <li>
+          <a
+            href="/"
+            class="relative flex w-fit mx-auto px-6 py-3 bg-white text-black text-base font-medium rounded gap-2 overflow-hidden transition-all duration-200 hover:scale-[99%] group"
+          >
+            <span class="absolute -inset-y-12 -inset-x-8 bg-orange-500 -translate-x-full -rotate-45 group-hover:translate-x-0 transition-transform duration-300 ease-in-out"></span>
+            <span class="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors duration-300">
+              <House class="size-4" />
+              Go Home
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <!-- footer -->
+    <MiniFooter />
+  </main>
 </Layout>

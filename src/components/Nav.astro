@@ -4,7 +4,7 @@ const currentPath: string = Astro.url.pathname;
 const NAV_LINKS = [
   { href: "#what-we-do", label: "What We Do" },
   { href: "#pricing", label: "Pricing" },
-  { href: "#contact", label: "Contact" },
+  { href: "contact", label: "Contact" },
   { href: "#testimonies", label: "Testimonies" },
   { href: "#faq", label: "FAQ" },
 ];
@@ -78,7 +78,7 @@ const LINK_IDLE = "text-ink-muted hover:text-ink";
             Services
           </a>
           <a
-            href="#contact"
+            href="contact"
             class="hidden sm:inline-block py-4 bg-white text-black text-sm font-semibold rounded hover:bg-neutral-200 active:scale-95 hover:scale-[98%] transition-all duration-150"
           >
           <div class="flex justify-center align-middle items-center px-5 gap-1">
