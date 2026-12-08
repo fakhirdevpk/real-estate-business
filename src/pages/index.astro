@@ -5,25 +5,37 @@ import Nav from "../components/Nav.astro";
 import Hero from "../components/Hero.astro";
 import Problem from "../components/Problem.astro";
 import Convince from "../components/Convince.astro";
-import Stats from "../components/Stats.astro";
 import Services from "../components/Services.astro";
 import Pipeline from "../components/Pipeline.astro";
-import Pricing from "../components/Pricing.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 import Reveal from "../components/Reveal.astro";
+
+import { SITE } from "../config/site";
+
+const NAV_LINKS = [
+  { href: "#what-we-do", label: "What We Do" },
+  { href: "#pricing", label: "Pricing" },
+  { href: "#contact", label: "Contact" },
+  { href: "#testimonies", label: "Testimonies" },
+  { href: "#faq", label: "FAQ" },
+];
+
+const LINK_BASE =
+  "text-small px-3 py-2 font-semibold tracking-[0.025em] transition-colors duration-200";
+const LINK_ACTIVE = "text-white";
+const LINK_IDLE = "text-ink-muted hover:text-ink";
+
+
+
+
+
 ---
-
-<!-- 
-
-<Reveal> 
-    
-</Reveal> 
-
--->
-
 <Layout>
   <Nav />
+  <div classs="container bg-black w-100 flex flex-row justify-center align-middle items-center ">
+
+  </div>
 
   <Reveal>
     <Hero />
@@ -32,11 +44,6 @@ import Reveal from "../components/Reveal.astro";
   <Reveal>
     <Problem />
   </Reveal>
-
-  <Reveal>
-    <Convince />
-  </Reveal>
-
 
   <Reveal>
     <Services />
@@ -51,7 +58,7 @@ import Reveal from "../components/Reveal.astro";
   </Reveal>
 
   <Reveal>
-    <Pricing />
+    <Convince />
   </Reveal>
 
   <Reveal>

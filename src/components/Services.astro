@@ -6,18 +6,15 @@ interface Point {
   readonly x: number;
   readonly y: number;
 }
-
 interface Quarter {
   readonly label: string;
   readonly x: number;
 }
-
 interface Bar {
   readonly label: string;
   readonly multiple: number;
   readonly accent: boolean;
 }
-
 interface Cut {
   readonly y: number;
   readonly h: number;
@@ -26,28 +23,28 @@ interface Cut {
 const LOOP_S = 7;
 const DOT_STAGGER_S = 0.2;
 const BAR_STAGGER_S = 0.3;
-const BAR_UNIT_REM = 3.5;
+const BAR_UNIT_REM = 1.9;
 
-const CHART_WIDTH = 400;
-const CHART_HEIGHT = 210;
-const CHART_BASELINE = 176;
-const CHART_LABEL_Y = 200;
+const CHART_WIDTH = 360;
+const CHART_HEIGHT = 148;
+const CHART_BASELINE = 124;
+const CHART_LABEL_Y = 142;
 
 const CHART_POINTS: readonly Point[] = [
-  { x: 0, y: 170 },
-  { x: 95, y: 156 },
-  { x: 190, y: 110 },
-  { x: 285, y: 64 },
-  { x: 380, y: 30 },
+  { x: 0, y: 120 },
+  { x: 85, y: 108 },
+  { x: 170, y: 78 },
+  { x: 255, y: 46 },
+  { x: 340, y: 22 },
 ];
 
-const GRID_LINES: readonly number[] = [44, 88, 132, CHART_BASELINE];
+const GRID_LINES: readonly number[] = [31, 62, 93, CHART_BASELINE];
 
 const QUARTERS: readonly Quarter[] = [
-  { label: "Q1", x: 10 },
-  { label: "Q2", x: 105 },
-  { label: "Q3", x: 200 },
-  { label: "Q4", x: 295 },
+  { label: "Q1", x: 8 },
+  { label: "Q2", x: 93 },
+  { label: "Q3", x: 178 },
+  { label: "Q4", x: 263 },
 ];
 
 const BARS: readonly Bar[] = [
@@ -68,16 +65,13 @@ const SUN_CUTS: readonly Cut[] = [
 const buildLine = (points: readonly Point[]): string => {
   const [first, ...rest] = points;
   if (!first) return "";
-
   let path = `M${first.x} ${first.y}`;
   let previous = first;
-
   for (const point of rest) {
     const middle = (previous.x + point.x) / 2;
     path += ` C${middle} ${previous.y} ${middle} ${point.y} ${point.x} ${point.y}`;
     previous = point;
   }
-
   return path;
 };
 
@@ -85,7 +79,6 @@ const buildArea = (points: readonly Point[]): string => {
   const first = points[0];
   const last = points[points.length - 1];
   if (!first || !last) return "";
-
   return `${buildLine(points)} L${last.x} ${CHART_BASELINE} L${first.x} ${CHART_BASELINE} Z`;
 };
 
@@ -102,7 +95,7 @@ const SECTION_STYLE = [
 ---
 
 <section
-  class="cost relative isolate overflow-hidden bg-black py-32 md:py-48"
+  class="cost relative isolate overflow-hidden bg-black py-36 md:py-36"
   style={SECTION_STYLE}
 >
   <div class="synth" aria-hidden="true">
@@ -133,256 +126,254 @@ const SECTION_STYLE = [
   </div>
 
   <Container>
-    <Reveal>
-      <p class="mb-10 text-xs font-bold tracking-[0.2em] text-white uppercase">
-        What unclean data costs you
-      </p>
-    </Reveal>
-
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div class="mx-auto max-w-3xl">
       <Reveal>
-        <!-- Card 1: Success -->
-        <article class="stat-card group relative flex min-h-[26rem] flex-col overflow-hidden rounded-3xl border border-white/10 bg-transparent transition duration-300 hover:-translate-y-0.5 hover:border-white/25">
-          <header class="px-7 pt-7">
-            <p class="uppercase mt-3 max-w-[17rem] text-[0.95rem] leading-snug text-white/45">
-              LOSS
-            </p>
-            <h3 class="font-serif text-5xl leading-none text-white">60%</h3>
-            <p class="mt-3 max-w-[17rem] text-[0.95rem] leading-snug text-white/45 mt-2">
-              of real estate leads never get a second follow-up
-            </p>
-          </header>
+        <p class="mb-5 text-[12px] font-bold tracking-[0.2em] text-white uppercase">
+          What unclean data costs you
+        </p>
+      </Reveal>
 
-          <div class="relative flex flex-1 items-center justify-center px-7 py-6">
-            <svg
-              class="chart"
-              viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient
-                  id="cost-chart-fill"
-                  x1="0"
-                  y1="0"
-                  x2="0"
-                  y2="1"
-                >
-                  <stop
-                    offset="0"
-                    stop-color="#e8e4da"
-                    stop-opacity="0.35"
-                  ></stop>
-                  <stop offset="1" stop-color="#e8e4da" stop-opacity="0"></stop>
-                </linearGradient>
-              </defs>
-
-              {GRID_LINES.map((y) => (
-                <line
-                  class="chart__grid"
-                  x1="0"
-                  x2={CHART_WIDTH}
-                  y1={y}
-                  y2={y}
-                ></line>
-              ))}
-
-              <path
-                class="chart__area"
-                d={CHART_AREA}
-                fill="url(#cost-chart-fill)"
-              ></path>
-              <path class="chart__line" d={CHART_LINE} pathLength="1"></path>
-
-              {CHART_DOTS.map((point, index) => (
-                <g
-                  class:list={[
-                    "chart__dot",
-                    { "chart__dot--end": index === CHART_DOTS.length - 1 },
-                  ]}
-                  style={`animation-delay:${index * DOT_STAGGER_S}s`}
-                >
-                  {index === CHART_DOTS.length - 1 && (
+      <Reveal>
+        <div class="grid grid-cols-1 sm:grid-cols-2 divide-y divide-white/10 sm:divide-x rounded-xl border border-white/10 overflow-hidden">
+          <article class="stat-card group relative flex h-64 flex-col overflow-hidden bg-transparent transition duration-300 hover:-translate-y-0.5">
+            <header class="px-4 pt-4">
+              <p class="text-[10px] leading-none tracking-wider text-white/45 uppercase">
+                LOSS
+              </p>
+              <h3 class="mt-1 font-serif text-2xl leading-none text-white">
+                60%
+              </h3>
+              <p class="mt-1.5 max-w-[14rem] text-[11px] leading-snug text-white/45">
+                of real estate leads never get a second follow-up
+              </p>
+            </header>
+            <div class="relative flex flex-1 items-center justify-center px-2 py-2">
+              <svg
+                class="chart"
+                viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient
+                    id="cost-chart-fill"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop
+                      offset="0"
+                      stop-color="#e8e4da"
+                      stop-opacity="0.35"
+                    ></stop>
+                    <stop
+                      offset="1"
+                      stop-color="#e8e4da"
+                      stop-opacity="0"
+                    ></stop>
+                  </linearGradient>
+                </defs>
+                {GRID_LINES.map((y) => (
+                  <line
+                    class="chart__grid"
+                    x1="0"
+                    x2={CHART_WIDTH}
+                    y1={y}
+                    y2={y}
+                  ></line>
+                ))}
+                <path
+                  class="chart__area"
+                  d={CHART_AREA}
+                  fill="url(#cost-chart-fill)"
+                ></path>
+                <path class="chart__line" d={CHART_LINE} pathLength="1"></path>
+                {CHART_DOTS.map((point, index) => (
+                  <g
+                    class:list={[
+                      "chart__dot",
+                      { "chart__dot--end": index === CHART_DOTS.length - 1 },
+                    ]}
+                    style={`animation-delay:${index * DOT_STAGGER_S}s`}
+                  >
+                    {index === CHART_DOTS.length - 1 && (
+                      <circle
+                        class="chart__ring"
+                        cx={point.x}
+                        cy={point.y}
+                        r="6"
+                      ></circle>
+                    )}
                     <circle
-                      class="chart__ring"
+                      class="chart__point"
                       cx={point.x}
                       cy={point.y}
-                      r="7"
+                      r="4"
                     ></circle>
-                  )}
-                  <circle
-                    class="chart__point"
-                    cx={point.x}
-                    cy={point.y}
-                    r="5"
-                  ></circle>
-                </g>
-              ))}
-
-              {QUARTERS.map((quarter) => (
-                <text class="chart__label" x={quarter.x} y={CHART_LABEL_Y}>
-                  {quarter.label}
-                </text>
-              ))}
-            </svg>
-          </div>
-        </article>
-      </Reveal>
-
-      <Reveal>
-        <!-- Card 2: Revenue -->
-        <article class="stat-card group relative flex min-h-[26rem] flex-col overflow-hidden rounded-3xl border border-white/10 bg-transparent transition duration-300 hover:-translate-y-0.5 hover:border-white/25">
-          <header class="px-7 pt-7">
-            <p class="mt-3 uppercase max-w-[17rem] text-[0.95rem] leading-snug text-white/45">
-              Recovered
-            </p>
-            <h3 class="font-serif text-5xl leading-none text-white">
-              3× Leads
-            </h3>
-            <p class="mt-3 max-w-[17rem] text-[0.95rem] leading-snug text-white/45">
-              more revenue from recovered leads vs new ad spend
-            </p>
-          </header>
-
-          <div class="relative flex flex-1 items-center justify-center px-7 py-6">
-            <div class="bars">
-              {BARS.map((bar, index) => (
-                <div
-                  class="bars__column"
-                  style={`--m:${bar.multiple};--delay:${index * BAR_STAGGER_S}s`}
-                >
-                  <span class="bars__value">{bar.multiple}×</span>
-                  <span
-                    class:list={[
-                      "bars__bar",
-                      { "bars__bar--accent": bar.accent },
-                    ]}
-                  ></span>
-                  <span class="bars__label">{bar.label}</span>
-                </div>
-              ))}
+                  </g>
+                ))}
+                {QUARTERS.map((quarter) => (
+                  <text class="chart__label" x={quarter.x} y={CHART_LABEL_Y}>
+                    {quarter.label}
+                  </text>
+                ))}
+              </svg>
             </div>
-          </div>
-        </article>
-      </Reveal>
+          </article>
 
-      <Reveal>
-        <!-- Card 3: Speed -->
-        <article class="stat-card group relative flex min-h-[26rem] flex-col overflow-hidden rounded-3xl border border-white/10 bg-transparent transition duration-300 hover:-translate-y-0.5 hover:border-white/25">
-          <header class="px-7 pt-7">
-            <p class="uppercase mt-3 max-w-[17rem] text-[0.95rem] leading-snug text-white/45">
-              response
-            </p>
-            <h3 class="font-serif text-5xl leading-none text-white">1 Day</h3>
-            <p class="mt-3 max-w-[17rem] text-[0.95rem] leading-snug text-white/45">
-              turnaround on full lead list cleanup
-            </p>
-          </header>
+          <article class="stat-card group relative flex h-[16rem] flex-col overflow-hidden bg-transparent transition duration-300 hover:-translate-y-0.5">
+            <header class="px-4 pt-4">
+              <p class="text-[10px] leading-none tracking-wider text-white/45 uppercase">
+                Recovered
+              </p>
+              <h3 class="mt-1 font-serif text-2xl leading-none text-white">
+                3× Leads
+              </h3>
+              <p class="mt-1.5 max-w-[14rem] text-[11px] leading-snug text-white/45">
+                more revenue from recovered leads vs new ad spend
+              </p>
+            </header>
+            <div class="relative flex flex-1 items-center justify-center px-0 py-2">
+              <div class="bars">
+                {BARS.map((bar, index) => (
+                  <div
+                    class="bars__column"
+                    style={`--m:${bar.multiple};--delay:${index * BAR_STAGGER_S}s`}
+                  >
+                    <span class="bars__value">{bar.multiple}×</span>
+                    <span
+                      class:list={[
+                        "bars__bar",
+                        { "bars__bar--accent": bar.accent },
+                      ]}
+                    ></span>
+                    <span class="bars__label">{bar.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </article>
 
-          <div class="relative flex flex-1 items-center justify-center px-7 py-6">
-            <svg class="arrow" viewBox="0 0 300 160" aria-hidden="true">
-              <defs>
-                <clipPath id="cost-arrow-clip">
-                  <path d="M50 55 H190 V20 L280 80 L190 140 V105 H50 Z"></path>
-                </clipPath>
-              </defs>
-              <line class="arrow__speed" x1="0" y1="60" x2="36" y2="60"></line>
-              <line
-                class="arrow__speed arrow__speed--late"
-                x1="0"
-                y1="80"
-                x2="36"
-                y2="80"
-              ></line>
-              <line
-                class="arrow__speed"
-                x1="0"
-                y1="100"
-                x2="36"
-                y2="100"
-              ></line>
-              <path
-                class="arrow__body"
-                d="M50 55 H190 V20 L280 80 L190 140 V105 H50 Z"
-              ></path>
-              <g clip-path="url(#cost-arrow-clip)">
-                <rect
-                  class="arrow__band"
-                  x="50"
-                  y="0"
-                  width="46"
-                  height="160"
-                ></rect>
-              </g>
-            </svg>
-          </div>
-        </article>
-      </Reveal>
+          <article class="stat-card group relative flex h-[16rem] flex-col overflow-hidden bg-transparent transition duration-300 hover:-translate-y-0.5">
+            <header class="px-4 pt-4">
+              <p class="text-[10px] leading-none tracking-wider text-white/45 uppercase">
+                response
+              </p>
+              <h3 class="mt-1 font-serif text-2xl leading-none text-white">
+                1 Day
+              </h3>
+              <p class="mt-1.5 max-w-[14rem] text-[11px] leading-snug text-white/45">
+                turnaround on full lead list cleanup
+              </p>
+            </header>
+            <div class="relative flex flex-1 items-center justify-center px-0 py-2">
+              <svg class="arrow" viewBox="0 0 300 140" aria-hidden="true">
+                <defs>
+                  <clipPath id="cost-arrow-clip">
+                    <path d="M50 45 H190 V15 L280 70 L190 125 V95 H50 Z"></path>
+                  </clipPath>
+                </defs>
+                <line
+                  class="arrow__speed"
+                  x1="0"
+                  y1="50"
+                  x2="36"
+                  y2="50"
+                ></line>
+                <line
+                  class="arrow__speed arrow__speed--late"
+                  x1="0"
+                  y1="70"
+                  x2="36"
+                  y2="70"
+                ></line>
+                <line
+                  class="arrow__speed"
+                  x1="0"
+                  y1="90"
+                  x2="36"
+                  y2="90"
+                ></line>
+                <path
+                  class="arrow__body"
+                  d="M50 45 H190 V15 L280 70 L190 125 V95 H50 Z"
+                ></path>
+                <g clip-path="url(#cost-arrow-clip)">
+                  <rect
+                    class="arrow__band"
+                    x="50"
+                    y="0"
+                    width="46"
+                    height="140"
+                  ></rect>
+                </g>
+              </svg>
+            </div>
+          </article>
 
-      <Reveal>
-        <!-- Card 4: Ease -->
-        <article class="stat-card group relative flex min-h-[26rem] flex-col overflow-hidden rounded-3xl border border-white/10 bg-transparent transition duration-300 hover:-translate-y-0.5 hover:border-white/25">
-          <header class="px-7 pt-7">
-            <p class="uppercase mt-3 max-w-[17rem] text-[0.95rem] leading-snug text-white/45">
-              efficent
-            </p>
-            <h3 class="font-serif text-5xl leading-none text-white">
-              No time wasting
-            </h3>
-            <p class="mt-3 max-w-[17rem] text-[0.95rem] leading-snug text-white/45">
-              We respect your time by delivering fast without asking for
-              instructions.
-            </p>
-          </header>
-
-          <div class="relative flex flex-1 items-center justify-center px-7 py-6">
-            <svg class="clock" viewBox="0 0 200 200" aria-hidden="true">
-              <circle class="clock__ring" cx="100" cy="100" r="88"></circle>
-              <line
-                class="clock__tick"
-                x1="100"
-                y1="20"
-                x2="100"
-                y2="30"
-              ></line>
-              <line
-                class="clock__tick"
-                x1="180"
-                y1="100"
-                x2="170"
-                y2="100"
-              ></line>
-              <line
-                class="clock__tick"
-                x1="100"
-                y1="180"
-                x2="100"
-                y2="170"
-              ></line>
-              <line
-                class="clock__tick"
-                x1="20"
-                y1="100"
-                x2="30"
-                y2="100"
-              ></line>
-              <line
-                class="clock__hand clock__hand--hour"
-                x1="100"
-                y1="100"
-                x2="100"
-                y2="64"
-              ></line>
-              <line
-                class="clock__hand clock__hand--minute"
-                x1="100"
-                y1="100"
-                x2="100"
-                y2="40"
-              ></line>
-              <circle class="clock__center" cx="100" cy="100" r="5"></circle>
-            </svg>
-          </div>
-        </article>
+          <article class="stat-card group relative flex h-[16rem] flex-col overflow-hidden bg-transparent transition duration-300 hover:-translate-y-0.5">
+            <header class="px-4 pt-4">
+              <p class="text-[10px] leading-none tracking-wider text-white/45 uppercase">
+                efficent
+              </p>
+              <h3 class="mt-1 font-serif text-2xl leading-none text-white">
+                No time wasting
+              </h3>
+              <p class="mt-1.5 max-w-[14rem] text-[11px] leading-snug text-white/45">
+                We respect your time by delivering fast without asking for
+                instructions.
+              </p>
+            </header>
+            <div class="relative flex flex-1 items-center justify-center px-0 py-2">
+              <svg class="clock" viewBox="0 0 200 200" aria-hidden="true">
+                <circle class="clock__ring" cx="100" cy="100" r="88"></circle>
+                <line
+                  class="clock__tick"
+                  x1="100"
+                  y1="20"
+                  x2="100"
+                  y2="30"
+                ></line>
+                <line
+                  class="clock__tick"
+                  x1="180"
+                  y1="100"
+                  x2="170"
+                  y2="100"
+                ></line>
+                <line
+                  class="clock__tick"
+                  x1="100"
+                  y1="180"
+                  x2="100"
+                  y2="170"
+                ></line>
+                <line
+                  class="clock__tick"
+                  x1="20"
+                  y1="100"
+                  x2="30"
+                  y2="100"
+                ></line>
+                <line
+                  class="clock__hand clock__hand--hour"
+                  x1="100"
+                  y1="100"
+                  x2="100"
+                  y2="64"
+                ></line>
+                <line
+                  class="clock__hand clock__hand--minute"
+                  x1="100"
+                  y1="100"
+                  x2="100"
+                  y2="40"
+                ></line>
+                <circle class="clock__center" cx="100" cy="100" r="5"></circle>
+              </svg>
+            </div>
+          </article>
+        </div>
       </Reveal>
     </div>
   </Container>
@@ -428,26 +419,12 @@ const SECTION_STYLE = [
       linear-gradient(#fff 1px, transparent 1px),
       linear-gradient(90deg, #fff 1px, transparent 1px);
     background-size: 4rem 4rem;
-    animation: floor 2s linear infinite;
-  }
-
-  .stat-card__hatch {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 4rem;
-    height: 4rem;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-      135deg,
-      rgb(255 255 255 / 0.22) 0 1px,
-      transparent 1px 7px
-    );
-    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    animation: floor 0.6s linear infinite;
   }
 
   .chart {
     width: 100%;
+    max-width: 15.5rem;
     height: auto;
     overflow: visible;
   }
@@ -458,14 +435,14 @@ const SECTION_STYLE = [
   }
 
   .chart__label {
-    font-size: 11px;
+    font-size: 10px;
     fill: rgb(255 255 255 / 0.3);
   }
 
   .chart__line {
     fill: none;
     stroke: var(--cream);
-    stroke-width: 2.5;
+    stroke-width: 2.25;
     stroke-linecap: round;
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
@@ -504,27 +481,27 @@ const SECTION_STYLE = [
   .bars {
     display: flex;
     align-items: flex-end;
-    gap: 2.5rem;
+    gap: 1.25rem;
   }
 
   .bars__column {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.3rem;
   }
 
   .bars__value {
     font-family: ui-serif, Georgia, serif;
-    font-size: 1.5rem;
+    font-size: 0.95rem;
     line-height: 1;
     color: #fff;
   }
 
   .bars__bar {
-    width: 5rem;
+    width: 2.6rem;
     height: calc(var(--m) * var(--unit));
-    border-radius: 0.9rem;
+    border-radius: 0.55rem;
     background: linear-gradient(
       to bottom,
       var(--cream),
@@ -541,13 +518,13 @@ const SECTION_STYLE = [
   }
 
   .bars__label {
-    font-size: 0.75rem;
+    font-size: 0.65rem;
     color: rgb(255 255 255 / 0.4);
   }
 
   .arrow {
     width: 100%;
-    max-width: 22rem;
+    max-width: 11.5rem;
     height: auto;
   }
 
@@ -574,7 +551,7 @@ const SECTION_STYLE = [
 
   .clock {
     width: 100%;
-    max-width: 14rem;
+    max-width: 6.75rem;
     height: auto;
   }
 
@@ -730,24 +707,19 @@ const SECTION_STYLE = [
     .clock__hand {
       animation: none;
     }
-
     .chart__line {
       stroke-dashoffset: 0;
     }
-
     .chart__area,
     .chart__dot {
       opacity: 1;
     }
-
     .bars__bar {
       transform: none;
     }
-
     .clock__hand--minute {
       transform: rotate(120deg);
     }
-
     .clock__hand--hour {
       transform: rotate(40deg);
     }

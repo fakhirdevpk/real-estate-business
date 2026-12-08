@@ -6,9 +6,7 @@ interface Props {
     /** "button" = bigger, springier entrance */
     readonly variant?: "default" | "button";
 }
-
 const { class: className = "", delay = 0, variant = "default" } = Astro.props;
-
 const DONE_TIMEOUT_MS = 1800;
 ---
 
