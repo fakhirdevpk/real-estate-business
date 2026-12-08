@@ -1,4 +1,5 @@
 ---
+// components
 import Layout from "../layouts/Layout.astro";
 import Testimony from "../components/Testimony.astro";
 import Nav from "../components/Nav.astro";
@@ -11,8 +12,9 @@ import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 import Reveal from "../components/Reveal.astro";
 
+// data
 import { SITE } from "../config/site";
-
+const currentPath: string = Astro.url.pathname;
 const NAV_LINKS = [
   { href: "#what-we-do", label: "What We Do" },
   { href: "#pricing", label: "Pricing" },
@@ -25,18 +27,11 @@ const LINK_BASE =
   "text-small px-3 py-2 font-semibold tracking-[0.025em] transition-colors duration-200";
 const LINK_ACTIVE = "text-white";
 const LINK_IDLE = "text-ink-muted hover:text-ink";
-
-
-
-
-
 ---
+
 <Layout>
   <Nav />
-  <div classs="container bg-black w-100 flex flex-row justify-center align-middle items-center ">
-
-  </div>
-
+  
   <Reveal>
     <Hero />
   </Reveal>

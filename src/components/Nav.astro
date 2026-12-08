@@ -1,9 +1,6 @@
 ---
-import Container from "./Container.astro";
 import { SITE } from "../config/site";
 const currentPath: string = Astro.url.pathname;
-import Reveal from "./Reveal.astro";
-
 const NAV_LINKS = [
   { href: "#what-we-do", label: "What We Do" },
   { href: "#pricing", label: "Pricing" },
@@ -18,76 +15,92 @@ const LINK_ACTIVE = "text-white";
 const LINK_IDLE = "text-ink-muted hover:text-ink";
 ---
 
-<nav class="sticky top-0 z-50 py-3 mt-1">
-  <Container>
-    <div class="flex items-center justify-between gap-6 rounded-xl bg-neutral-800/90 backdrop-blur-lg px-7 py-4 shadow-[0_4px_24px_rgba(0,0,0,0.35)]">
-      <a
-        href="/"
-        aria-label={SITE.name}
-        class="text-sm font-bold text-white tracking-wide shrink-0"
-      >
-        {SITE.name}
-      </a>
+  <!-- navigation bar -->
+   <nav class="w-fit z-99 top-7 flex flex-row justify-center align-middle items-center sticky mx-auto">
+    <div class="gap-12 absolute top-0 w-fit rounded-xl px-6 h-18 flex flex-row justify-between align-middle items-center bg-neutral-800/90 backdrop-blur-lg shadow-[0_4px_24px_rgba(0,0,0,0.35)] shrink-0">
+      <!-- leftside -->
+      <div class="flex gap-6">
+        <!-- mainbar -->
+        <div class="mx-auto font-bold">
+          <a
+            href="/"
+            aria-label={SITE.name}
+            class="text-md font-bold text-white tracking-wide shrink-0 py-6"
+          >
+            {SITE.name}
+          </a>
+        </div>
 
-      <ul class="hidden absolute left-1/2 -translate-x-1/2 sm:flex">
-        {NAV_LINKS.map((link) => (
-          <li>
-            <a
-              href={link.href}
-              class={`${LINK_BASE} ${link.href === currentPath ? LINK_ACTIVE : LINK_IDLE}`}
+        <!-- contents -->
+        <div>
+          <ul class="w-100 sm:flex">
+            {NAV_LINKS.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class={`${LINK_BASE} ${link.href === currentPath ? LINK_ACTIVE : LINK_IDLE}`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center ms-24 gap-2 shrink-0">
+          <label class="hidden items-center gap-2 rounded-md bg-white/8 px-6 py-3 text-small text-ink focus-within:bg-white/12 md:flex">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="size-4 shrink-0 text-ink-muted"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
             >
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="search"
+              placeholder="Questions"
+              class="w-24 bg-transparent font-medium outline-none placeholder:text-ink-muted"
+            />
+          </label>
 
-      <div class="flex items-center gap-3 shrink-0">
-        <label class="hidden items-center gap-2 rounded-md bg-white/8 px-3 py-2 text-small text-ink focus-within:bg-white/12 md:flex">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="size-4 shrink-0 text-ink-muted"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+          <a
+            href="#services"
+            class="hidden sm:inline-block px-6 py-3 text-white text-sm font-semibold rounded hover:bg-teal-500 active:scale-95 hover:scale-[98%] transition-all duration-150"
           >
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
-          <input
-            type="search"
-            placeholder="Search Reports"
-            class="w-32 bg-transparent font-medium outline-none placeholder:text-ink-muted"
-          />
-        </label>
-
-        <a
-          href="#contact"
-          class="hidden sm:inline-block px-4 py-2 bg-white text-black text-sm font-semibold rounded-md hover:bg-neutral-200 active:scale-95 transition-all duration-150"
-        >
-          Hire Us
-        </a>
-
-        <button class="sm:hidden p-2 text-ink-muted hover:text-ink transition-colors">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="size-5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            Services
+          </a>
+          <a
+            href="#contact"
+            class="hidden sm:inline-block px-6 py-3 bg-white text-black text-sm font-semibold rounded hover:bg-neutral-200 active:scale-95 hover:scale-[98%] transition-all duration-150"
           >
-            <line x1="4" x2="20" y1="12" y2="12" />
-            <line x1="4" x2="20" y1="6" y2="6" />
-            <line x1="4" x2="20" y1="18" y2="18" />
-          </svg>
-        </button>
+            Hire Us
+          </a>
+
+          <button class="sm:hidden p-2 text-ink-muted hover:text-ink transition-colors">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="size-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
-  </Container>
-</nav>
+  </nav>
