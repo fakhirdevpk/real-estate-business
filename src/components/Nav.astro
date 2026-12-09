@@ -23,6 +23,23 @@ import {
 } from "@lucide/astro";
 
 
+type MenuItem = {
+  readonly label: string;
+  readonly description: string;
+  readonly href: string;
+};
+
+const TITLE = "Menu";
+
+const ITEMS: readonly MenuItem[] = [
+  { label: "Something", description: "With friends like this?", href: "#" },
+  { label: "Something", description: "With friends like this?", href: "#" },
+  { label: "Something", description: "With friends like this?", href: "#" },
+  { label: "Something", description: "With friends like this?", href: "#" },
+  { label: "Something", description: "With friends like this?", href: "#" },
+];
+
+
 // # - # - # - # - # - # - # - # - # - # - # - #
 // Flag = leads
 // Activity = our work hours
@@ -111,135 +128,71 @@ const LINK_IDLE = "text-stone-400 font-medium opacity-70 hover:text-ink";
             <span>us</span>
           </div>
         </a>
+        
+        <!-- # - # - # -->
+        <!-- # - # - # -->
+        <!-- # - # - # -->
+        <!-- # - # - # -->
+        <!-- # - # - # -->
+        <!-- # - # - # -->
+        <!-- # - # - # -->
+        <!-- # - # - # -->
 
         <div
           id="hamBtn"
           class="select cursor-pointer flex justify-center align-middle items-center py-3 px-3 rounded hover:bg-white/15 gap-1"
         >
-          <span class="flex mx-auto w-fit">
+        <span class="flex mx-auto w-fit">
             <Menu />
-          </span>
-          <div class="absolute">
-            <div
-              id="hamBtnMenu"
-              class="relative -left-10 top-40 flex justify-center align-midddle items-center inset-0 w-100 p-3 bg-neutral-700/80 border-neutral-500/90 rounded backdrop-blur-lg shadow-[0_4px_24px_rgba(0,0,0,0.35)]"
+        </span>
+
+<!-- # - # - # -->
+<!-- # - # - # -->
+<!-- # - # - # -->
+<!-- # - # - # -->
+<!-- # - # - # -->
+<!-- # - # - # -->
+<!-- # - # - # -->
+<!-- # - # - # -->
+<!-- # - # - # -->
+
+          <div
+  id="hamBtnMenu"
+  class="absolute right-0 top-full mt-2 w-72 rounded-xl border border-white/10 bg-neutral-900/80 p-2 shadow-2xl backdrop-blur-xl"
+>
+  <h4 class="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-widest text-neutral-500">
+    {TITLE}
+  </h4>
+
+  <ul class="flex flex-col">
+    {
+      ITEMS.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 transition duration-200 ease-out hover:bg-white/5"
+          >
+            <span class="flex flex-col">
+              <span class="text-sm font-medium text-neutral-200 group-hover:text-white">
+                {item.label}
+              </span>
+              <span class="text-xs text-neutral-500 group-hover:text-neutral-400">
+                {item.description}
+              </span>
+            </span>
+            <span
+              aria-hidden="true"
+              class="-translate-x-1 text-neutral-500 opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100"
             >
-              <!-- dual menu -->
-              <div class="flex flex-col justify-left align-middle items-left">
-                <h4 class="text-lg m-6 ms-0 leading-0 uppercase font-sans">
-                  Something
-                </h4>
-                <div class="flex justify-between align-middle items-center gap-4">
-                  <!-- a -->
-                  <ul class="flex flex-col gap-1 gap-5 justify-center align-middle items-left">
-                    <li>
-                      <a
-                        href="#"
-                        class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize"
-                      >
-                        Something
-                        <!-- icons -->
-                        <p class="serif text-sm">With friends like this?</p>
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="#"
-                        class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize"
-                      >
-                        Something
-                        <!-- icons -->
-                        <p class="serif text-sm">With friends like this?</p>
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="#"
-                        class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize"
-                      >
-                        Something
-                        <!-- icons -->
-                        <p class="serif text-sm">With friends like this?</p>
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="#"
-                        class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize"
-                      >
-                        Something
-                        <!-- icons -->
-                        <p class="serif text-sm">With friends like this?</p>
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="#"
-                        class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize"
-                      >
-                        Something
-                        <!-- icons -->
-                        <p class="serif text-sm">With friends like this?</p>
-                      </a>
-                    </li>
-                  </ul>
-                  <!-- b -->
-                  <ul class="flex flex-col gap-1 gap-5 justify-center align-middle items-left">
-                    <li>
-                      <a
-                        href="#"
-                        class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize"
-                      >
-                        Something
-                        <!-- icons -->
-                        <p class="serif text-sm">With friends like this?</p>
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="#"
-                        class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize"
-                      >
-                        Something
-                        <!-- icons -->
-                        <p class="serif text-sm">With friends like this?</p>
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="#"
-                        class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize"
-                      >
-                        Something
-                        <!-- icons -->
-                        <p class="serif text-sm">With friends like this?</p>
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="#"
-                        class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize"
-                      >
-                        Something
-                        <!-- icons -->
-                        <p class="serif text-sm">With friends like this?</p>
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="#"
-                        class="text-white/70 font-serif hover:text-white transition-all ease-in-out font-small text-sm capitalize"
-                      >
-                        Something
-                        <!-- icons -->
-                        <p class="serif text-sm">With friends like this?</p>
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
+              →
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+          <!-- # ------- # CLOSE # ------- # -->
         </div>
 
         <button class="sm:hidden p-2 text-ink-muted hover:text-ink transition-colors">
@@ -262,3 +215,16 @@ const LINK_IDLE = "text-stone-400 font-medium opacity-70 hover:text-ink";
     </div>
   </div>
 </nav>
+
+<script>
+  const button = document.getElementById("hamBtn");
+  const menu = document.getElementById("hamBtnMenu");
+
+  function toggleMenu(): void {
+    if (!menu) return;
+    menu.classList.toggle("hidden");
+  }
+
+  button?.addEventListener("click", toggleMenu);
+
+</script>
