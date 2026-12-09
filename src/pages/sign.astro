@@ -1,0 +1,171 @@
+---
+import {} from "@lucide/astro";
+import Container from "../components/Container.astro";
+import Layout from "../layouts/Layout.astro";
+
+type Props = {
+  readonly action: string;
+};
+
+const { action } = Astro.props;
+
+const TEXT = {
+  brand: "TAFA",
+  title: "Welcome back!",
+  subtitle: "Please login to your account",
+  usernameLabel: "Username/Email Address",
+  usernamePlaceholder: "yasir@gmail.com",
+  passwordLabel: "Password",
+  passwordPlaceholder: "•••••••••••••••••",
+  remember: "Remember me",
+  forgot: "Forgot password?",
+  submit: "Login",
+  noAccount: "Don't have an account yet?",
+  createAccount: "CREATE ACCOUNT",
+  questions: "Got questions?",
+  phone: "+99 0000 0000",
+} as const;
+
+const LINKS = {
+  forgot: "/forgot-password",
+  register: "/register",
+  phone: "tel:+18554637759",
+} as const;
+
+const INPUT_CLASS =
+  "h-12 w-full rounded-md bg-neutral-800 px-4 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-emerald-400";
+---
+
+<Layout>
+  <main class="flex min-h-screen flex-col bg-neutral-950 px-6 py-8 text-white md:px-12">
+    <div class="flex flex-1 flex-col gap-10 lg:flex-row">
+      <!-- Left -->
+      <section class="flex flex-1 flex-col justify-between gap-12">
+        <div class="flex items-center gap-3">
+          <span class="flex size-9 items-center justify-center rounded-full bg-yellow-300 text-neutral-900">
+            <svg viewBox="0 0 24 24" class="size-5" fill="currentColor">
+              <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" />
+            </svg>
+          </span>
+          <span class="text-lg font-bold tracking-wide">{TEXT.brand}</span>
+        </div>
+
+        <div class="flex w-full max-w-sm flex-col gap-8">
+          <header class="flex flex-col gap-1">
+            <h1 class="text-2xl font-bold">{TEXT.title}</h1>
+            <p class="text-sm text-neutral-400">{TEXT.subtitle}</p>
+          </header>
+
+          <form action={action} method="post" class="flex flex-col gap-5">
+            <div class="flex flex-col gap-2">
+              <label for="username" class="text-sm text-neutral-200">
+                {TEXT.usernameLabel}
+              </label>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                autocomplete="username"
+                required
+                placeholder={TEXT.usernamePlaceholder}
+                class={INPUT_CLASS}
+              />
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label for="password" class="text-sm text-neutral-200">
+                {TEXT.passwordLabel}
+              </label>
+              <div class="relative">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                  placeholder={TEXT.passwordPlaceholder}
+                  class={`${INPUT_CLASS} pr-12`}
+                />
+                <button
+                  type="button"
+                  data-toggle-password
+                  aria-label="Toggle password visibility"
+                  class="absolute inset-y-0 right-3 text-neutral-400 hover:text-white"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-sm">
+              <label class="flex items-center gap-2 text-neutral-400">
+                <input
+                  type="checkbox"
+                  name="remember"
+                  class="size-4 rounded border-neutral-600 bg-neutral-800 accent-yellow-300"
+                />
+                {TEXT.remember}
+              </label>
+              <a
+                href={LINKS.forgot}
+                class="text-neutral-200 hover:text-yellow-300"
+              >
+                {TEXT.forgot}
+              </a>
+            </div>
+
+            <button
+              type="submit"
+              class="flex h-12 mt-3 items-center justify-center gap-2 rounded-md bg-emerald-500 text-sm font-semibold text-white hover:bg-yellow-200 ease-in-out duration-75 cursor-pointer"
+            >
+              {TEXT.submit}
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </div>
+
+        <p class="text-xs text-neutral-400">
+          {TEXT.noAccount}
+          <a href={LINKS.register} class="text-yellow-300 hover:underline">
+            {TEXT.createAccount}
+          </a>
+        </p>
+      </section>
+
+      <!-- Right -->
+      <section class="flex flex-1 flex-col justify-between gap-12">
+
+        <!-- IMAGE PLACEHOLDER -->
+        <div class="hidden flex-1 lg:block"></div>
+
+        <p class="text-xs text-neutral-400 lg:text-right">
+          {TEXT.questions}
+          <a href={LINKS.phone} class="text-yellow-300 hover:underline">
+            {TEXT.phone}
+          </a>
+        </p>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(
+    "[data-toggle-password]",
+  );
+  const input = document.querySelector<HTMLInputElement>("#password");
+
+  button?.addEventListener("click", () => {
+    if (!input) return;
+    input.type = input.type === "password" ? "text" : "password";
+  });
+</script>
