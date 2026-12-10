@@ -1,13 +1,9 @@
 ---
 import { SITE } from "../config/site";
 const currentPath: string = Astro.url.pathname;
-const NAV_LINKS = [
-  { href: "#what-we-do", label: "What We Do" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "contact", label: "Contact" },
-  { href: "#testimonies", label: "Testimonies" },
-  { href: "#faq", label: "FAQ" },
-];
+import NavMenu from "../components/NavMenu.astro"; // for small items
+import HamMenu from "../components/HamMenu.astro"; 
+
 import {
   Menu,
   BriefcaseBusiness,
@@ -18,27 +14,8 @@ import {
   BookCopy,
   Download,
   Feather,
-  Paperclip
-
+  Paperclip,
 } from "@lucide/astro";
-
-
-type MenuItem = {
-  readonly label: string;
-  readonly description: string;
-  readonly href: string;
-};
-
-const TITLE = "Menu";
-
-const ITEMS: readonly MenuItem[] = [
-  { label: "Something", description: "With friends like this?", href: "#" },
-  { label: "Something", description: "With friends like this?", href: "#" },
-  { label: "Something", description: "With friends like this?", href: "#" },
-  { label: "Something", description: "With friends like this?", href: "#" },
-  { label: "Something", description: "With friends like this?", href: "#" },
-];
-
 
 // # - # - # - # - # - # - # - # - # - # - # - #
 // Flag = leads
@@ -49,7 +26,37 @@ const ITEMS: readonly MenuItem[] = [
 // Paperclip = sitemap
 // # - # - # - # - # - # - # - # - # - # - # - #
 
-import { House } from "@lucide/astro";
+const NAV_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "contact", label: "Contact us" },
+  { href: "process", label: "Our process" },
+  { href: "testimonies", label: "Testimonies" },
+  { href: "faq", label: "FAQ" },
+];
+
+type contextMenu = {
+  readonly label: string;
+  readonly description: string;
+  readonly href: string;
+};
+
+const TITLE = "cntMenu";
+
+const Links: readonly contextMenu[] = [
+  { label: "Something", description: "With friends like this?", href: "#" },
+  { label: "Something", description: "With friends like this?", href: "#" },
+  { label: "Something", description: "With friends like this?", href: "#" },
+  { label: "Something", description: "With friends like this?", href: "#" },
+  { label: "Something", description: "With friends like this?", href: "#" },
+];
+
+const More: readonly contextMenu[] = [
+  { label: "Something", description: "With friends like this?", href: "#" },
+  { label: "Something", description: "With friends like this?", href: "#" },
+  { label: "Something", description: "With friends like this?", href: "#" },
+  { label: "Something", description: "With friends like this?", href: "#" },
+  { label: "Something", description: "With friends like this?", href: "#" },
+];
 
 const LINK_BASE =
   "text-small px-3 py-2 font-semibold tracking-[0.025em] transition-colors duration-200";
@@ -58,163 +65,83 @@ const LINK_IDLE = "text-stone-400 font-medium opacity-70 hover:text-ink";
 ---
 
 <!-- navigation bar -->
-<nav class="w-fit z-50 top-7 flex flex-row justify-center align-middle items-center sticky mx-auto">
-  <div class="gap-12 absolute top-0 w-fit rounded-xl px-6 h-18 flex flex-row justify-between align-middle items-center bg-neutral-800/70 backdrop-blur-lg shadow-[0_4px_24px_rgba(0,0,0,0.35)] shrink-0">
-    <!-- leftside -->
-    <div class="flex gap-6">
-      <!-- mainbar -->
-      <div class="mx-auto font-bold">
-        <a
-          href="/"
-          aria-label={SITE.name}
-          class="text-md font-bold text-white tracking-wide shrink-0 py-6"
-        >
-          {SITE.name}
-        </a>
-      </div>
+<nav class="sticky top-4 z-40 w-full px-4 sm:top-7">
+  <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 rounded-xl bg-neutral-800/70 px-4 shadow-[0_4px_24px_rgba(0,0,0,0.35)] backdrop-blur-lg sm:px-6">
+    <!-- left -->
+    <div class="flex min-w-0 items-center gap-6">
+      <a
+        href="/"
+        aria-label={SITE.name}
+        class="shrink-0 text-base font-bold tracking-wide text-white"
+      >
+        {SITE.name}
+      </a>
 
-      <!-- contents -->
-      <div>
-        <ul class="w-100 sm:flex">
-          {NAV_LINKS.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                class={`${LINK_BASE} ${link.href === currentPath ? LINK_ACTIVE : LINK_IDLE}`}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul class="hidden lg:flex">
+        {NAV_LINKS.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class={`${LINK_BASE} ${link.href === currentPath ? LINK_ACTIVE : LINK_IDLE}`}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
 
-    <div>
-      <div class="flex items-center ms-24 gap-2 shrink-0">
-        <label class="hidden items-center gap-2 rounded-md bg-white/8 px-6 py-4 text-small text-ink focus-within:bg-white/12 md:flex">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="size-4 shrink-0 text-ink-muted"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
-          <input
-            type="search"
-            placeholder="Questions"
-            class="w-24 bg-transparent font-medium outline-none placeholder:text-ink-muted"
-          />
-        </label>
-
-        <a
-          href="#services"
-          class="hidden sm:inline-block px-6 py-4 text-white text-sm font-semibold rounded hover:bg-emerald-500 active:scale-95 hover:scale-[98%] transition-all duration-150"
+    <!-- right -->
+    <div class="flex shrink-0 items-center gap-2">
+      <label class="hidden items-center gap-2 rounded-md bg-white/8 px-4 py-3 text-small text-ink focus-within:bg-white/12 xl:flex">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="size-4 shrink-0 text-ink-muted"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
         >
-          Services
-        </a>
-        <a
-          href="contact"
-          class="hidden sm:inline-block py-4 bg-white text-black text-sm font-semibold rounded hover:bg-neutral-200 active:scale-95 hover:scale-[98%] transition-all duration-150"
-        >
-          <div class="flex justify-center align-middle items-center px-5 gap-1">
-            <span>Hire</span>
-            <span>us</span>
-          </div>
-        </a>
-        
-        <!-- # - # - # -->
-        <!-- # - # - # -->
-        <!-- # - # - # -->
-        <!-- # - # - # -->
-        <!-- # - # - # -->
-        <!-- # - # - # -->
-        <!-- # - # - # -->
-        <!-- # - # - # -->
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          type="search"
+          placeholder="Questions"
+          class="w-24 bg-transparent font-medium outline-none placeholder:text-ink-muted"
+        />
+      </label>
 
-        <div
-          id="hamBtn"
-          class="select cursor-pointer flex justify-center align-middle items-center py-3 px-3 rounded hover:bg-white/15 gap-1"
-        >
-        <span class="flex mx-auto w-fit">
-            <Menu />
-        </span>
+      <a
+        href="#services"
+        class="hidden cursor-pointer rounded px-4 py-3 text-sm font-semibold text-white transition-all duration-150 hover:scale-[98%] hover:bg-emerald-500 active:scale-95 sm:inline-block"
+      >
+        Services
+      </a>
 
-<!-- # - # - # -->
-<!-- # - # - # -->
-<!-- # - # - # -->
-<!-- # - # - # -->
-<!-- # - # - # -->
-<!-- # - # - # -->
-<!-- # - # - # -->
-<!-- # - # - # -->
-<!-- # - # - # -->
+      <a
+        href="contact"
+        class="hidden cursor-pointer rounded bg-white px-5 py-3 text-sm font-semibold text-black transition-all duration-150 hover:scale-[98%] hover:bg-neutral-200 active:scale-95 sm:inline-block"
+      >
+        Hire us
+      </a>
 
-          <div
-  id="hamBtnMenu"
-  class="absolute right-0 top-full mt-2 w-72 rounded-xl border border-white/10 bg-neutral-900/80 p-2 shadow-2xl backdrop-blur-xl"
->
-  <h4 class="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-widest text-neutral-500">
-    {TITLE}
-  </h4>
-
-  <ul class="flex flex-col">
-    {
-      ITEMS.map((item) => (
-        <li>
-          <a
-            href={item.href}
-            class="group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 transition duration-200 ease-out hover:bg-white/5"
-          >
-            <span class="flex flex-col">
-              <span class="text-sm font-medium text-neutral-200 group-hover:text-white">
-                {item.label}
-              </span>
-              <span class="text-xs text-neutral-500 group-hover:text-neutral-400">
-                {item.description}
-              </span>
-            </span>
-            <span
-              aria-hidden="true"
-              class="-translate-x-1 text-neutral-500 opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100"
-            >
-              →
-            </span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-</div>
-          <!-- # ------- # CLOSE # ------- # -->
-        </div>
-
-        <button class="sm:hidden p-2 text-ink-muted hover:text-ink transition-colors">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="size-5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <line x1="4" x2="20" y1="12" y2="12" />
-            <line x1="4" x2="20" y1="6" y2="6" />
-            <line x1="4" x2="20" y1="18" y2="18" />
-          </svg>
-        </button>
-      </div>
+      <button
+        id="hamBtn"
+        type="button"
+        aria-label="Open menu"
+        class="flex cursor-pointer items-center justify-center rounded p-3 text-white hover:bg-white/15"
+      >
+        <Menu />
+      </button>
     </div>
   </div>
 </nav>
+
+<!-- outside nav -->
+<HamMenu />
 
 <script>
   const button = document.getElementById("hamBtn");
@@ -226,5 +153,4 @@ const LINK_IDLE = "text-stone-400 font-medium opacity-70 hover:text-ink";
   }
 
   button?.addEventListener("click", toggleMenu);
-
 </script>

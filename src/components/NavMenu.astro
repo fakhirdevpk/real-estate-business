@@ -1,0 +1,51 @@
+---
+type ContextMenu = {
+  readonly label: string;
+  readonly description: string;
+  readonly href: string;
+};
+
+type Props = {
+  readonly title?: string;
+  readonly execute?: readonly ContextMenu[];
+};
+
+const { title = "title", execute = [] } = Astro.props;
+
+
+
+---
+
+<div
+  id="hamBtnMenu"
+  class="absolute right-0 top-full mt-2 w-72 rounded-xl border border-white/10 bg-neutral-900/80 p-2 shadow-2xl backdrop-blur-xl"
+>
+  <h4 class="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-widest text-neutral-500">
+    {title}
+  </h4>
+  <ul class="flex flex-col">
+    {execute.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          class="group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 transition duration-200 ease-out hover:bg-white/5"
+        >
+          <span class="flex flex-col">
+            <span class="text-sm font-medium text-neutral-200 group-hover:text-white">
+              {item.label}
+            </span>
+            <span class="text-xs text-neutral-500 group-hover:text-neutral-400">
+              {item.description}
+            </span>
+          </span>
+          <span
+            aria-hidden="true"
+            class="-translate-x-1 text-neutral-500 opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+          >
+            →
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

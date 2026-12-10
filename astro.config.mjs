@@ -2,8 +2,7 @@ import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
 import tailwindcss from '@tailwindcss/vite';
 import yaml from '@rollup/plugin-yaml';
-
-paths: '';
+import lucidePreprocess from "vite-plugin-lucide-preprocess";
 
 export default defineConfig({
 	compressHTML: true,
@@ -16,6 +15,6 @@ export default defineConfig({
 	},
 	integrations: [svelte()],
 	vite: {
-		plugins: [tailwindcss(), yaml()]
+		plugins: [tailwindcss(), yaml(), lucidePreprocess() /* , ... */]
 	}
 });
