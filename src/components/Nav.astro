@@ -43,19 +43,19 @@ type contextMenu = {
 const TITLE = "cntMenu";
 
 const Links: readonly contextMenu[] = [
-  { label: "Something", description: "With friends like this?", href: "#" },
-  { label: "Something", description: "With friends like this?", href: "#" },
-  { label: "Something", description: "With friends like this?", href: "#" },
-  { label: "Something", description: "With friends like this?", href: "#" },
-  { label: "Something", description: "With friends like this?", href: "#" },
+  { label: "labels", description: "?", href: "#" },
+  { label: "labels", description: "?", href: "#" },
+  { label: "labels", description: "?", href: "#" },
+  { label: "labels", description: "?", href: "#" },
+  { label: "labels", description: "?", href: "#" },
 ];
 
 const More: readonly contextMenu[] = [
-  { label: "Something", description: "With friends like this?", href: "#" },
-  { label: "Something", description: "With friends like this?", href: "#" },
-  { label: "Something", description: "With friends like this?", href: "#" },
-  { label: "Something", description: "With friends like this?", href: "#" },
-  { label: "Something", description: "With friends like this?", href: "#" },
+  { label: "labels", description: "?", href: "#" },
+  { label: "labels", description: "?", href: "#" },
+  { label: "labels", description: "?", href: "#" },
+  { label: "labels", description: "?", href: "#" },
+  { label: "labels", description: "?", href: "#" },
 ];
 
 const LINK_BASE =
@@ -66,7 +66,7 @@ const LINK_IDLE = "text-stone-400 font-medium opacity-70 hover:text-ink";
 
 <!-- navigation bar -->
 <nav class="sticky top-4 z-40 w-full px-4 sm:top-7">
-  <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 rounded-xl bg-neutral-800/70 px-4 shadow-[0_4px_24px_rgba(0,0,0,0.35)] backdrop-blur-lg sm:px-6">
+<div class="mx-auto flex h-18 w-full max-w-5xl items-center justify-between gap-4 rounded-xl bg-neutral-800/70 px-4 shadow-[0_4px_24px_rgba(0,0,0,0.35)] backdrop-blur-lg sm:px-6">
     <!-- left -->
     <div class="flex min-w-0 items-center gap-6">
       <a
@@ -77,7 +77,7 @@ const LINK_IDLE = "text-stone-400 font-medium opacity-70 hover:text-ink";
         {SITE.name}
       </a>
 
-      <ul class="hidden lg:flex">
+      <ul class="hidden lg:flex p-2">
         {NAV_LINKS.map((link) => (
           <li>
             <a

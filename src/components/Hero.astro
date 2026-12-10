@@ -3,53 +3,48 @@ import Container from "./Container.astro";
 import IMAGE from "../../public/vector.png";
 ---
 
-<section class="relative bg-[radial-gradient(90%_60%_at_15%_0%,rgba(255,255,255,0.055)_0%,transparent_60%),radial-gradient(70%_50%_at_90%_100%,rgba(0,0,0,0.97)_0%,transparent_80%),linear-gradient(160deg,#111111_0%,#0A0A0A_32%,#040404_68%,#010101_100%)] pt-12 pb-16 border-hero-rule border-b overflow-hidden">
+<section class="relative overflow-hidden border-b border-hero-rule bg-[radial-gradient(90%_60%_at_15%_0%,rgba(255,255,255,0.055)_0%,transparent_60%),radial-gradient(70%_50%_at_90%_100%,rgba(0,0,0,0.97)_0%,transparent_80%),linear-gradient(160deg,#111111_0%,#0A0A0A_32%,#040404_68%,#010101_100%)] pb-12 pt-8 sm:pb-16 sm:pt-12">
   <img
     src={IMAGE.src}
     alt=""
     aria-hidden="true"
     decoding="async"
-    class="absolute inset-0 w-full h-full object-center object-cover pointer-events-none select-none mix-blend-lighten opacity-20 z-0"
+    class="pointer-events-none absolute inset-0 z-0 size-full select-none object-cover object-center opacity-20 mix-blend-lighten"
   />
 
-  <div
-    class="absolute inset-0 bg-black/40 pointer-events-none z-0"
-    aria-hidden="true"
-  ></div>
-  
-<Container class="relative z-15 mt-32">
-  <div class="flex flex-col items-center text-center mt-6">
-    <div class="max-w-3xl py-16">
-          <h1 class="font-sans font-semibold text-hero text-ink capitalize text-balance leading-15 mb-4 text-[4rem]">
-            lead cleaning for
-            <br />
-            <span class="text-amber-400 text-[4rem] font-bold ">real estate business</span>
-            <span>that wants</span>
-            <span class="text-white"> growth.</span>
-          </h1>
-          
-<p class="mt-2 text-base leading-7 font-serif font-medium mx-auto text-center w-105">
-            <span class="text-amber-300">Real estate offices</span>
-            <span>in</span>
-            <span class="text-amber-300">karachi,</span> often have valuable leads
-          in their chats and spreadsheets. We clean and organize them, so your
-          sales team can start following up.
+  <div class="pointer-events-none absolute inset-0 z-0 bg-black/40" aria-hidden="true"></div>
+
+  <Container class="relative z-10 mt-16 sm:mt-24 lg:mt-32">
+    <div class="flex flex-col items-center px-4 text-center">
+      <div class="w-full max-w-3xl py-8 sm:py-12 lg:py-16">
+        <h1 class="mb-4 text-balance font-sans text-4xl font-semibold capitalize leading-tight text-ink sm:text-5xl lg:text-[4rem]">
+          lead cleaning for
+          <br />
+          <span class="font-bold text-amber-400">real estate business</span>
+          <span>that wants</span>
+          <span class="text-white">growth.</span>
+        </h1>
+
+        <p class="mx-auto mt-2 w-full max-w-md font-serif text-sm font-medium leading-7 sm:text-base">
+          <span class="text-amber-300">Real estate offices</span>
+          <span>in</span>
+          <span class="text-amber-300">karachi,</span>
+          often have valuable leads in their chats and spreadsheets. We clean and organize them,
+          so your sales team can start following up.
         </p>
 
-        <div class="flex flex-wrap justify-center items-center gap-2 mt-7">
+        <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-2">
           <a
             href="#contact"
-            class="group inline-flex items-center gap-2 bg-white hover:bg-lavender-bright shadow-lavender/30 shadow-md hover:shadow-lavender/40 px-5.5 py-3.5 text-black text-button tracking-tight transition-all hover:-translate-y-0.5 active:translate-y-0 duration-200 ms-1 font-serif"
+            class="group inline-flex w-full cursor-pointer items-center justify-center gap-2 bg-white px-6 py-3.5 font-serif text-button tracking-tight text-black shadow-md shadow-lavender/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-lavender-bright hover:shadow-lavender/40 active:translate-y-0 sm:w-auto"
           >
             <span>Get your data cleaned</span>
-            <span class="transition-transform group-hover:translate-x-1 duration-200">
-              →
-            </span>
+            <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
           </a>
 
           <a
             href="#testimonials"
-            class="inline-flex items-center gap-2 hover:bg-lavender/10 px-5.5 py-5 mt-1 hover:border-lavender/55 font-medium text-button text-neutral-200 hover:text-white tracking-[0.02em] transition-colors duration-200 ms-1 font-serif"
+            class="inline-flex w-full cursor-pointer items-center justify-center gap-2 px-6 py-3.5 font-serif text-button font-medium tracking-[0.02em] text-neutral-200 transition-colors duration-200 hover:bg-lavender/10 hover:text-white sm:w-auto"
           >
             See What people say
           </a>
